@@ -48,8 +48,8 @@ The browser tests need a browser once: `pnpm --filter e2e exec playwright instal
 
 ```text
 apps/api/src
-  auth/  users/  health/        one folder per feature: module, controller and service at its
-                                root, Mongoose schemas in schemas/
+  modules/                      one folder per feature (auth, users, health): module, controller
+                                and service at its root, Mongoose schemas in schemas/
   common/                       app-wide code, one folder per concern (config, errors,
                                 logging, openapi, rate-limiting)
 apps/api/test                   end-to-end tests, one file per behaviour

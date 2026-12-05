@@ -23,9 +23,9 @@ import {
     ApiWriteRefusals,
     SESSION_COOKIE_AUTH,
     userDoc,
-} from "../common/openapi/openapi.decorators.js";
+} from "../../common/openapi/openapi.decorators.js";
 import { UsersService } from "../users/users.service.js";
-import { signInLimits, signUpLimits } from "../common/rate-limiting/rate-limits.config.js";
+import { signInLimits, signUpLimits } from "../../common/rate-limiting/rate-limits.config.js";
 
 @ApiTags("auth")
 @Public()

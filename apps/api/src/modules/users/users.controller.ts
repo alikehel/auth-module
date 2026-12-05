@@ -7,7 +7,7 @@ import {
     ApiRateLimited,
     SESSION_COOKIE_AUTH,
     userDoc,
-} from "../common/openapi/openapi.decorators.js";
+} from "../../common/openapi/openapi.decorators.js";
 
 @ApiTags("users")
 @Controller("users")
