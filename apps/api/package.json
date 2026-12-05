@@ -12,6 +12,7 @@
         "test:cov": "vp test run --coverage"
     },
     "dependencies": {
+        "@auth-module/shared": "workspace:*",
         "@nestjs/common": "^12.0.1",
         "@nestjs/core": "^12.0.1",
         "@nestjs/platform-express": "^12.0.1",

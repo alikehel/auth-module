@@ -10,6 +10,7 @@
         "generate-routes": "tsr generate"
     },
     "dependencies": {
+        "@auth-module/shared": "workspace:*",
         "@fontsource-variable/geist": "catalog:",
         "@tailwindcss/vite": "^4.1.18",
         "@tanstack/react-devtools": "0.10.15",

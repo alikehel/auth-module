@@ -4,8 +4,8 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "ready": "vp check && vp run -r test && vp run -r build",
-        "dev": "vp run -r --parallel dev",
+        "ready": "vp run -r build && vp check && vp run -r test",
+        "dev": "vp run @auth-module/shared#build && vp run -r --parallel dev",
         "prepare": "vp config"
     },
     "devDependencies": {
