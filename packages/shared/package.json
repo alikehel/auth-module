@@ -16,6 +16,9 @@
         "dev": "vp pack --watch",
         "test": "vp test run"
     },
+    "dependencies": {
+        "zod": "catalog:"
+    },
     "devDependencies": {
         "@types/node": "catalog:",
         "typescript": "catalog:",
