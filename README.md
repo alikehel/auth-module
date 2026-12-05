@@ -21,7 +21,7 @@ This starts three containers: MongoDB, the API, and an nginx server that serves 
 
 ## Develop
 
-You need Node.js 26 (the version in `.node-version`), pnpm and Docker.
+You need Node.js 22.18 or newer (CI and the images run 26, the version in `.node-version`), pnpm and Docker.
 
 ```bash
 pnpm install
