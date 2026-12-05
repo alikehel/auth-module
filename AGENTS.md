@@ -32,7 +32,7 @@ Skills live in `.claude/skills/` and are pinned in `skills-lock.json`.
 
 ### Issue tracker
 
-Specs and tickets are markdown files under `.scratch/<feature>/` in this repo. See `docs/agents/issue-tracker.md`.
+Specs and tickets are markdown files under `docs/<feature>/` in this repo: the spec is `docs/auth/spec.md` and its tickets are in `docs/auth/tickets/`. See `docs/agents/issue-tracker.md`.
 
 ### Domain docs
 

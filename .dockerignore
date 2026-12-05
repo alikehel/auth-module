@@ -4,7 +4,6 @@
 **/.env.*
 !**/.env.example
 .git
-.scratch
 .claude
 .agents
 docs
