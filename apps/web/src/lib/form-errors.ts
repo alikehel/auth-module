@@ -8,7 +8,7 @@ export interface FormFailure {
     fields: Record<string, string[]>;
 }
 
-export const NO_FAILURE: FormFailure = { fields: {} };
+export const noFailure: FormFailure = { fields: {} };
 
 /** The failure without what the API said about one field: the user has started to fix it. */
 export function withoutField(failure: FormFailure, name: string): FormFailure {

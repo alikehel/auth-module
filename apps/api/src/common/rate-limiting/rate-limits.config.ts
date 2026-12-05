@@ -44,10 +44,10 @@ export const rateLimits: ThrottlerModuleOptions = [
 ];
 
 /** The limits of the two routes that check or set a password. */
-export const SIGN_IN_LIMITS = {
+export const signInLimits = {
     default: { ttl: minutes(15), limit: limit("RATE_LIMIT_SIGN_IN") },
     account: { ttl: minutes(15), limit: limit("RATE_LIMIT_SIGN_IN_ACCOUNT") },
 };
-export const SIGN_UP_LIMITS = {
+export const signUpLimits = {
     default: { ttl: minutes(15), limit: limit("RATE_LIMIT_SIGN_UP") },
 };

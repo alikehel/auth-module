@@ -25,7 +25,7 @@ import {
     userDoc,
 } from "../common/openapi/openapi.decorators.js";
 import { UsersService } from "../users/users.service.js";
-import { SIGN_IN_LIMITS, SIGN_UP_LIMITS } from "../common/rate-limiting/rate-limits.config.js";
+import { signInLimits, signUpLimits } from "../common/rate-limiting/rate-limits.config.js";
 
 @ApiTags("auth")
 @Public()
@@ -38,7 +38,7 @@ export class AuthController {
 
     // Every sign up names a new email, so only the limit per IP address applies.
     @SkipThrottle({ account: true })
-    @Throttle(SIGN_UP_LIMITS)
+    @Throttle(signUpLimits)
     @ApiOperation({ summary: "Sign up and start a session" })
     @ApiCreatedResponse({
         description: "The new user. The session cookie is set.",
@@ -57,7 +57,7 @@ export class AuthController {
         return user;
     }
 
-    @Throttle(SIGN_IN_LIMITS)
+    @Throttle(signInLimits)
     @ApiOperation({ summary: "Sign in with email and password" })
     @ApiOkResponse({ description: "The user. The session cookie is set.", schema: userDoc })
     @ApiError(400, "`validation_failed`: a field breaks a rule. `issues` names each one.")

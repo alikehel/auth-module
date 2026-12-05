@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { createApp } from "./support/app.js";
 import { ada, sessionCookie, signUp } from "./support/auth.js";
 
-const FORBIDDEN = { statusCode: 403, error: "Forbidden", errorCode: "forbidden" };
+const forbidden = { statusCode: 403, error: "Forbidden", errorCode: "forbidden" };
 
 describe("requests from another site", () => {
     let app: NestExpressApplication;
@@ -24,7 +24,7 @@ describe("requests from another site", () => {
             .send(ada)
             .expect(403);
 
-        expect(response.body).toMatchObject(FORBIDDEN);
+        expect(response.body).toMatchObject(forbidden);
         await signUp(app);
     });
 
@@ -38,7 +38,7 @@ describe("requests from another site", () => {
             .send({ email: ada.email, password: ada.password })
             .expect(403);
 
-        expect(response.body).toMatchObject(FORBIDDEN);
+        expect(response.body).toMatchObject(forbidden);
         expect(response.get("Set-Cookie")).toBeUndefined();
     });
 

@@ -8,7 +8,7 @@ const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-const INVALID_CREDENTIALS = {
+const invalidCredentials = {
     statusCode: 401,
     error: "Unauthorized",
     message: "Invalid email or password",
@@ -64,9 +64,9 @@ describe("POST /api/auth/sign-in", () => {
         const unknownEmail = await signIn({ email: "grace@example.com", password: ada.password });
 
         expect(wrongPassword.status).toBe(401);
-        expect(wrongPassword.body).toEqual(INVALID_CREDENTIALS);
+        expect(wrongPassword.body).toEqual(invalidCredentials);
         expect(unknownEmail.status).toBe(401);
-        expect(unknownEmail.body).toEqual(INVALID_CREDENTIALS);
+        expect(unknownEmail.body).toEqual(invalidCredentials);
         expect(wrongPassword.get("Set-Cookie")).toBeUndefined();
     });
 
@@ -75,7 +75,7 @@ describe("POST /api/auth/sign-in", () => {
 
         const response = await signIn({ email: ada.email, password: "short" });
 
-        expect(response.body).toEqual(INVALID_CREDENTIALS);
+        expect(response.body).toEqual(invalidCredentials);
     });
 
     it("answers 400 validation_failed when the email or the password is missing", async () => {
