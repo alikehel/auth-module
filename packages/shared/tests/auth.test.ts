@@ -120,6 +120,28 @@ describe("password rules for the checklist", () => {
     ])("marks which rules %j meets", (password, expected) => {
         expect(passwordRules.map((rule) => rule.isMet(password))).toEqual(expected);
     });
+
+    // The checklist and the schema state the same rules twice. This keeps them from drifting apart.
+    it.each([
+        "",
+        "abc",
+        "abcdefgh",
+        "abcdefg1",
+        "ABCDEFG!",
+        "1234567!",
+        "Abcde1!",
+        "Abcdef1!",
+        "pässwörd 1!",
+    ])("agrees with the schema about %j", (password) => {
+        const checklistPasses = passwordRules.every((rule) => rule.isMet(password));
+        const schemaPasses = signUpSchema.safeParse({
+            email: "ada@example.com",
+            name: "Ada Lovelace",
+            password,
+        }).success;
+
+        expect(checklistPasses).toBe(schemaPasses);
+    });
 });
 
 describe("sign up", () => {
