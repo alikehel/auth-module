@@ -123,7 +123,7 @@ describe("request logging", () => {
         ]);
     });
 
-    it("never writes a password, a session token or a cookie", async () => {
+    it("never writes a password, an email, a session token or a cookie", async () => {
         const server = app.getHttpServer();
         const signedUp = await signUp(app);
         const cookie = sessionCookie(signedUp);
@@ -136,6 +136,7 @@ describe("request logging", () => {
         const written = JSON.stringify(await logged(3));
         expect(events).toHaveLength(3);
         expect(written).not.toContain(ada.password);
+        expect(written).not.toContain(ada.email);
         expect(written).not.toContain("wrong-password-1");
         expect(written).not.toContain(cookie.split("=")[1]);
         expect(written).not.toMatch(/sid=/);

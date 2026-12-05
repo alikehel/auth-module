@@ -122,6 +122,7 @@ describe("password rules for the checklist", () => {
     });
 
     // The checklist and the schema state the same rules twice. This keeps them from drifting apart.
+    // The schema also caps the length at 128, which the form shows as a field error, not a fifth tick.
     it.each([
         "",
         "abc",
