@@ -50,6 +50,9 @@ jobs:
                   cache: true
             # The same images and the same compose file a person would run.
             - run: docker compose up --build --detach --wait
+              env:
+                  # The tests sign up from one address, and a retry signs up again.
+                  RATE_LIMIT_SIGN_UP: "1000"
             - run: pnpm --filter web exec playwright install --with-deps --only-shell chromium
             - run: pnpm --filter web e2e
             - if: failure()

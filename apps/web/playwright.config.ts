@@ -13,8 +13,8 @@ export default defineConfig({
 
     forbidOnly: isCI,
     retries: isCI ? 2 : 0,
-    // One worker, so one shared account per run. The API allows 10 sign-ups per 15 minutes per
-    // address, and that limit applies to these tests like to anyone else.
+    // One worker, so one shared account per run. Sign-ups are rate limited per address, and these
+    // tests are one address. For repeated runs, start the stack with RATE_LIMIT_SIGN_UP raised.
     workers: 1,
 
     reporter: isCI ? [["html", { open: "never" }], ["github"]] : [["list"]],

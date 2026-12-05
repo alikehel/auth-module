@@ -9,6 +9,7 @@ import {
     type ThrottlerLimitDetail,
     type ThrottlerModuleOptions,
 } from "@nestjs/throttler";
+import { type Env, envSchema } from "../config/env.js";
 
 interface RequestLike {
     ip?: string;
@@ -22,19 +23,28 @@ function accountEmail(request: RequestLike): string {
     return parsed.success ? parsed.data : "";
 }
 
+type LimitName = Extract<keyof Env, `RATE_LIMIT${string}`>;
+
+/**
+ * A limit from the environment, read when a request arrives. By then the startup check has accepted
+ * the value, and the schema supplies the default. The limits are settings so that a load test or a
+ * browser test suite can raise them without a code change.
+ */
+const limit = (name: LimitName) => (): number => envSchema.shape[name].parse(process.env[name]);
+
 /**
  * Two counters, and a request counts against both. Each route can tighten them with `@Throttle()`.
  * The counters live in this process's memory, which is right for one instance only.
  */
 export const rateLimits: ThrottlerModuleOptions = [
     // Per IP address, on every route.
-    { name: "default", ttl: minutes(1), limit: 100 },
+    { name: "default", ttl: minutes(1), limit: limit("RATE_LIMIT") },
     // Per email and IP address together, wherever the body names an email. A limit per IP address alone
     // cannot be low enough to stop guessing at one account: an office shares one address.
     {
         name: "account",
         ttl: minutes(15),
-        limit: 5,
+        limit: limit("RATE_LIMIT_SIGN_IN_ACCOUNT"),
         skipIf: (context) => !accountEmail(context.switchToHttp().getRequest<RequestLike>()),
         // normalizeIp() counts an IPv6 /64 as one address, so a client cannot rotate through its subnet.
         getTracker: (request: RequestLike) =>
@@ -44,11 +54,11 @@ export const rateLimits: ThrottlerModuleOptions = [
 
 /** The limits of the two routes that check or set a password. */
 export const SIGN_IN_LIMITS = {
-    default: { ttl: minutes(15), limit: 30 },
-    account: { ttl: minutes(15), limit: 5 },
+    default: { ttl: minutes(15), limit: limit("RATE_LIMIT_SIGN_IN") },
+    account: { ttl: minutes(15), limit: limit("RATE_LIMIT_SIGN_IN_ACCOUNT") },
 };
 export const SIGN_UP_LIMITS = {
-    default: { ttl: minutes(15), limit: 10 },
+    default: { ttl: minutes(15), limit: limit("RATE_LIMIT_SIGN_UP") },
 };
 
 @Injectable()

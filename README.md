@@ -40,7 +40,7 @@ The web app is at <http://localhost:5173> and the API at <http://localhost:3000>
 | `pnpm --filter @auth-module/shared test` | Tests for the field rules                                         |
 | `pnpm --filter web e2e`                  | The browser tests, against the Docker stack on port 8080          |
 
-The browser tests need a browser once: `pnpm --filter web exec playwright install --only-shell chromium`. They sign up real accounts, so the sign-up rate limit applies to them too: after a few runs within 15 minutes, `docker compose restart api` resets the counters.
+The browser tests need a browser once: `pnpm --filter web exec playwright install --only-shell chromium`. They sign up real accounts from one address, so for repeated runs start the stack with a higher sign-up limit: `RATE_LIMIT_SIGN_UP=1000 docker compose up --build`.
 
 ## How it is built
 
@@ -93,14 +93,18 @@ Every error has the same body. The app branches on `errorCode`, never on the wor
 
 The API reads its environment once at startup and refuses to start if a value is wrong, naming each bad variable. See [apps/api/.env.example](apps/api/.env.example).
 
-| Variable        | Default       | Meaning                                                                     |
-| --------------- | ------------- | --------------------------------------------------------------------------- |
-| `NODE_ENV`      | `development` | `development`, `test` or `production`                                       |
-| `PORT`          | `3000`        | The port the API listens on                                                 |
-| `MONGODB_URI`   | required      | MongoDB connection string                                                   |
-| `COOKIE_SECURE` | `true`        | Send the session cookie over HTTPS only. `false` only for a plain-HTTP demo |
-| `TRUST_PROXY`   | `0`           | How many reverse proxies sit in front of the API                            |
-| `API_DOCS`      | `false`       | Serve the interactive docs at `/api/docs`                                   |
+| Variable                     | Default       | Meaning                                                                     |
+| ---------------------------- | ------------- | --------------------------------------------------------------------------- |
+| `NODE_ENV`                   | `development` | `development`, `test` or `production`                                       |
+| `PORT`                       | `3000`        | The port the API listens on                                                 |
+| `MONGODB_URI`                | required      | MongoDB connection string                                                   |
+| `COOKIE_SECURE`              | `true`        | Send the session cookie over HTTPS only. `false` only for a plain-HTTP demo |
+| `TRUST_PROXY`                | `0`           | How many reverse proxies sit in front of the API                            |
+| `API_DOCS`                   | `false`       | Serve the interactive docs at `/api/docs`                                   |
+| `RATE_LIMIT`                 | `100`         | Requests per minute per address, on every route                             |
+| `RATE_LIMIT_SIGN_UP`         | `10`          | Sign-ups per 15 minutes per address                                         |
+| `RATE_LIMIT_SIGN_IN`         | `30`          | Sign-in attempts per 15 minutes per address                                 |
+| `RATE_LIMIT_SIGN_IN_ACCOUNT` | `5`           | Sign-in attempts per 15 minutes for one email from one address              |
 
 ## Security decisions
 
@@ -108,7 +112,7 @@ The API reads its environment once at startup and refuses to start if a value is
 - **The session cookie** is `HttpOnly`, `SameSite=Lax`, `Secure` and `__Host-` prefixed. A session lasts 7 days at most and ends after 1 day without use. The API checks this on every request.
 - **Sign in gives one answer** for an unknown email and for a wrong password, and takes the same time for both, so it does not say which emails have accounts. Sign up does say when an email is taken. That is a deliberate trade for a usable form, and the sign-up rate limit is what bounds it.
 - **Cross-site writes are refused.** Every `POST` is checked with `Sec-Fetch-Site`, or `Origin` against `Host` in older browsers, before any handler runs.
-- **Rate limits:** 100 requests a minute per address on every route. Sign in: 5 attempts per 15 minutes for one email from one address, and 30 per address. Sign up: 10 per 15 minutes per address.
+- **Rate limits:** 100 requests a minute per address on every route. Sign in: 5 attempts per 15 minutes for one email from one address, and 30 per address. Sign up: 10 per 15 minutes per address. A client over a limit is refused for 15 minutes from its last refused attempt. Every limit is a setting.
 - **Input** is validated against the shared schemas, unknown fields are dropped, and bodies over 10 kB are refused.
 - **Security headers** on the API (Nest's built-in set) and on the pages (a strict Content-Security-Policy in nginx).
 - **Errors** never carry internals. An unexpected failure answers `internal_error`, and its cause goes to the log only.

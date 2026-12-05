@@ -134,4 +134,19 @@ describe("rate limits", () => {
 
         expect(new Set(statuses)).toEqual(new Set([200]));
     });
+
+    it("takes each limit from the environment", async () => {
+        vi.stubEnv("RATE_LIMIT_SIGN_UP", "2");
+        const server = app.getHttpServer();
+        const signUpAs = (name: string) =>
+            request(server)
+                .post("/api/auth/sign-up")
+                .send({ ...ada, email: `${name}@example.com` });
+
+        await signUpAs("first").expect(201);
+        await signUpAs("second").expect(201);
+        await signUpAs("third").expect(429);
+
+        vi.unstubAllEnvs();
+    });
 });

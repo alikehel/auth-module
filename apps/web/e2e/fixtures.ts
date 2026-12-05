@@ -39,7 +39,7 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
             if (response.status() === 429) {
                 throw new Error(
                     "The API's sign-up limit (10 per 15 minutes per address) is used up by earlier runs. " +
-                        "Wait, or reset its counters with `docker compose restart api`.",
+                        "Start the stack with a higher one: `RATE_LIMIT_SIGN_UP=1000 docker compose up --build`.",
                 );
             }
             if (response.status() !== 201) {

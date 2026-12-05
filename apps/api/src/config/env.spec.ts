@@ -18,6 +18,10 @@ describe("environment", () => {
             PORT: 3000,
             COOKIE_SECURE: true,
             API_DOCS: false,
+            RATE_LIMIT: 100,
+            RATE_LIMIT_SIGN_UP: 10,
+            RATE_LIMIT_SIGN_IN: 30,
+            RATE_LIMIT_SIGN_IN_ACCOUNT: 5,
             TRUST_PROXY: 0,
         });
     });

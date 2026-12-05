@@ -25,6 +25,9 @@ services:
             # This demo is served over plain HTTP. Behind HTTPS, remove this line: the default is true.
             COOKIE_SECURE: "false"
             API_DOCS: "true"
+            # The browser tests sign up many accounts from one address, so they raise this:
+            # `RATE_LIMIT_SIGN_UP=1000 docker compose up --build`.
+            RATE_LIMIT_SIGN_UP: ${RATE_LIMIT_SIGN_UP:-10}
         depends_on:
             mongo:
                 condition: service_healthy
