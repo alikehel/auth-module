@@ -38,9 +38,9 @@ The web app is at <http://localhost:5173> and the API at <http://localhost:3000>
 | `pnpm --filter api test`                 | API tests, against the real MongoDB from `docker compose`         |
 | `pnpm --filter web test`                 | Form tests in a simulated browser                                 |
 | `pnpm --filter @auth-module/shared test` | Tests for the field rules                                         |
-| `pnpm --filter web e2e`                  | The browser tests, against the Docker stack on port 8080          |
+| `pnpm --filter e2e test:e2e`             | The browser tests, against the Docker stack on port 8080          |
 
-The browser tests need a browser once: `pnpm --filter web exec playwright install --only-shell chromium`. They sign up real accounts from one address, so for repeated runs start the stack with a higher sign-up limit: `RATE_LIMIT_SIGN_UP=1000 docker compose up --build`.
+The browser tests need a browser once: `pnpm --filter e2e exec playwright install --only-shell chromium`. They sign up real accounts from one address, so for repeated runs start the stack with a higher sign-up limit: `RATE_LIMIT_SIGN_UP=1000 docker compose up --build`.
 
 ## How it is built
 
@@ -50,13 +50,13 @@ apps/api/src
   config/  errors/  logging/    one folder per cross-cutting concern
   rate-limiting/  openapi/
 apps/api/test                   end-to-end tests, one file per behaviour
+apps/e2e                        browser tests, against the running stack
 apps/web/src
   routes/                       the pages: /sign-up, /sign-in and / (guards and layout only)
   features/auth/                the two forms, the current-user query, sign up, sign in, sign out
   components/form/              form parts any feature can use
   components/ui/                shadcn/ui components, generated
   lib/  hooks/                  the API client and small helpers
-apps/web/e2e                    browser tests
 packages/shared/src             field rules, the user and the error body, as Zod schemas
 docker/                         nginx config for the web image
 docs/adr                        the decisions that are hard to undo, and why

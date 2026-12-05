@@ -8,7 +8,6 @@
         "build": "vp build",
         "preview": "vp preview",
         "test": "vp test run",
-        "e2e": "playwright test",
         "generate-routes": "tsr generate"
     },
     "dependencies": {
@@ -29,7 +28,6 @@
         "tw-animate-css": "catalog:"
     },
     "devDependencies": {
-        "@playwright/test": "catalog:",
         "@tanstack/router-cli": "^1.132.0",
         "@tanstack/router-plugin": "1.170.0",
         "@testing-library/react": "catalog:",

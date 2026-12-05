@@ -8,7 +8,7 @@ const isCI = Boolean(process.env.CI);
  * or any other address given in E2E_BASE_URL, which is why there is no `webServer` entry here.
  */
 export default defineConfig({
-    testDir: "e2e",
+    testDir: "tests",
     testMatch: "**/*.spec.ts",
 
     forbidOnly: isCI,
