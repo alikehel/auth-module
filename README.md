@@ -160,7 +160,7 @@ The same id comes back in the `X-Request-Id` response header, so a user's report
 - **Field rules:** unit tests in `packages/shared`.
 - **API:** end-to-end tests that start the real application against a real MongoDB and send HTTP requests. They cover sign up, sign in, sign out, the session store, expiry, cross-site refusal, rate limits, the error body, logging, the docs and startup with a bad configuration.
 - **Forms:** component tests that render the real forms and replace only `fetch`.
-- **Browser tests:** Playwright drives a real browser against the Docker images: sign up, sign in, the protected page and its redirects, sign out. Nothing is mocked.
+- **Browser tests:** in `apps/e2e`, Playwright drives a real browser against the Docker images: sign up, sign in, the protected page and its redirects, sign out. Nothing is mocked.
 - **CI** runs all of it on every push: one job for build, checks and tests, one for the browser tests against the Docker stack.
 
 ## What comes next for production

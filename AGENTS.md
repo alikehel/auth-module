@@ -44,3 +44,9 @@ Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/ag
 - Commits are short, imperative Conventional Commits, one step per commit.
 - Scaffold with the official CLIs (`vp create`, `nest new`, `shadcn`), then write the logic.
 - Check the current docs of a library before using it. NestJS: https://docs.nestjs.com/llms.txt
+- Layout, API: one folder per feature in `src/`, with its module, controller, service and providers at the root and its Mongoose schemas in `schemas/`. Everything app-wide is in `src/common/`, one folder per concern.
+- Layout, web: each feature in `src/features/<name>/`, with `api/` for its server calls and `components/` for its components. Code any feature can use goes in `src/components/`, `src/hooks/` or `src/lib/`.
+- File names are kebab-case. API files use Nest's `name.type.ts` (`*.module.ts`, `*.controller.ts`, `*.service.ts`, `*.guard.ts`, `*.middleware.ts`, `*.filter.ts`, `*.schema.ts`); plain helpers keep plain names.
+- Tests are `*.spec.ts(x)` next to the code they test. Tests that start the whole API are `apps/api/test/*.e2e-spec.ts`, and the browser tests are in `apps/e2e`.
+- Constants: UPPER_SNAKE for plain values and regexes, camelCase for objects and arrays.
+- Imports: in the web app, `./` within a folder and `@/` across folders. The API's relative imports end in `.js`.
