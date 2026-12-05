@@ -42,7 +42,7 @@ function waitFor(seconds: number | undefined): string {
     if (seconds === undefined) {
         return "later";
     }
-    if (seconds < 60) {
+    if (seconds <= 60) {
         return "in a minute";
     }
     const minutes = Math.ceil(seconds / 60);
