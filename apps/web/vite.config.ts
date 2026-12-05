@@ -10,6 +10,11 @@ export default defineConfig({
         // as the browser sent it, because the API compares it with Origin to refuse cross-site requests.
         proxy: { "/api": "http://localhost:3000" },
     },
+    test: {
+        environment: "jsdom",
+        include: ["src/**/*.test.{ts,tsx}"],
+        setupFiles: ["src/test/setup.ts"],
+    },
     plugins: lazyPlugins(() => [
         tailwindcss(),
         tanstackRouter({ target: "react", autoCodeSplitting: true }),
