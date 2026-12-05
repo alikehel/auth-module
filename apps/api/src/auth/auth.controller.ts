@@ -5,9 +5,10 @@ import {
     signUpSchema,
     type User,
 } from "@auth-module/shared";
-import { Public, SignInService } from "@nestjs/authentication";
+import { Public, SignInService, Authenticate } from "@nestjs/authentication";
 import { Body, Controller, HttpCode, Post, UnauthorizedException } from "@nestjs/common";
 import { SkipThrottle, Throttle } from "@nestjs/throttler";
+import { useLogger } from "evlog/nestjs";
 import { UsersService } from "../users/users.service.js";
 import { SIGN_IN_LIMITS, SIGN_UP_LIMITS } from "./rate-limits.js";
 
@@ -24,9 +25,11 @@ export class AuthController {
     @Throttle(SIGN_UP_LIMITS)
     @Post("sign-up")
     async signUp(@Body({ schema: signUpSchema }) body: SignUp): Promise<User> {
+        recordAuth("sign_up", "failure");
         const user = await this.users.register(body);
         // Creates the session and sets the cookie on the response.
         await this.signInService.signIn(user.id, { method: "password" });
+        recordAuth("sign_up", "success", user);
         return user;
     }
 
@@ -34,6 +37,7 @@ export class AuthController {
     @Post("sign-in")
     @HttpCode(200)
     async signIn(@Body({ schema: signInSchema }) body: SignIn): Promise<User> {
+        recordAuth("sign_in", "failure");
         const user = await this.users.verifyCredentials(body.email, body.password);
         if (!user) {
             // One answer for an unknown email and for a wrong password, so neither says which emails have accounts.
@@ -43,16 +47,32 @@ export class AuthController {
         }
         // Also deletes the session this browser had before, which defends against session fixation.
         await this.signInService.signIn(user.id, { method: "password" });
+        recordAuth("sign_in", "success", user);
         return user;
     }
 
-    /** Public, so the guard lets a request without a session through and this handler answers for itself. */
+    /** The guard lets a request without a session through, and this handler answers for itself. */
+    @Authenticate({ optional: true })
     @Post("sign-out")
     @HttpCode(204)
     async signOut(): Promise<void> {
         // Deletes the session and clears the cookie. `false` means the request carried no live session.
+        recordAuth("sign_out", "failure");
         if (!(await this.signInService.signOut())) {
             throw new UnauthorizedException("Unauthorized", { errorCode: "missing_credentials" });
         }
+        recordAuth("sign_out", "success");
     }
+}
+
+/**
+ * Writes how an auth action went into the request's log event. Each handler records a failure
+ * first and a success last, so an action that throws on the way is logged as failed.
+ */
+function recordAuth(
+    action: "sign_up" | "sign_in" | "sign_out",
+    outcome: "success" | "failure",
+    user?: User,
+): void {
+    useLogger().set({ auth: { action, outcome }, ...(user && { user: { id: user.id } }) });
 }

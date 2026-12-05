@@ -22,6 +22,7 @@
         "@nestjs/platform-express": "^12.0.1",
         "@nestjs/terminus": "catalog:",
         "@nestjs/throttler": "catalog:",
+        "evlog": "catalog:",
         "mongoose": "catalog:",
         "reflect-metadata": "^0.2.2",
         "rxjs": "^7.8.1",

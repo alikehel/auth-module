@@ -3,17 +3,20 @@ import { Module, StandardSchemaValidationPipe } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { APP_FILTER, APP_GUARD, APP_PIPE } from "@nestjs/core";
 import { MongooseModule } from "@nestjs/mongoose";
+import { EvlogModule } from "evlog/nestjs";
 import { ThrottlerModule } from "@nestjs/throttler";
 import { AuthModule } from "./auth/auth.module.js";
 import { RateLimitGuard, rateLimits } from "./auth/rate-limits.js";
 import { type Env, envSchema } from "./config/env.js";
 import { AllExceptionsFilter } from "./errors/all-exceptions.filter.js";
 import { ValidationFailedException } from "./errors/validation-failed.exception.js";
+import { requestLogging } from "./logging/logging.js";
 import { HealthModule } from "./health/health.module.js";
 import { UsersModule } from "./users/users.module.js";
 
 @Module({
     imports: [
+        EvlogModule.forRoot(requestLogging),
         ConfigModule.forRoot({ isGlobal: true, validationSchema: envSchema }),
         MongooseModule.forRootAsync({
             inject: [ConfigService],

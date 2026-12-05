@@ -5,6 +5,7 @@ import {
     type SessionRecord,
 } from "@nestjs/authentication";
 import { Injectable } from "@nestjs/common";
+import { useLogger } from "evlog/nestjs";
 import { UsersService } from "../users/users.service.js";
 
 // Tells the authentication package what a user is here, so its decorators and services are typed.
@@ -26,7 +27,11 @@ export class SessionAuth extends SessionCookieProvider<User> {
     }
 
     /** Runs on every request with a live session, so a user removed from the database loses access at once. */
-    validate(session: SessionRecord): Promise<User | null> {
-        return this.users.findById(session.userId);
+    async validate(session: SessionRecord): Promise<User | null> {
+        const user = await this.users.findById(session.userId);
+        if (user) {
+            useLogger().set({ user: { id: user.id } });
+        }
+        return user;
     }
 }
