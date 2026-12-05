@@ -10,3 +10,4 @@
 - [ ] Sign up and every other route have the limits in the spec; the health routes have none
 - [ ] The forms show a wait message built from `Retry-After`
 - [ ] The limits are configuration, so the test suites are not throttled by accident
+- [ ] A `429` carries `Retry-After` in whole seconds, whichever limit was hit

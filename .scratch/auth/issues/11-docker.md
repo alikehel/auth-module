@@ -10,3 +10,4 @@
 - [ ] The API image is multi-stage, runs as a non-root user and has a health check
 - [ ] MongoDB is reachable only inside the compose network in this mode
 - [ ] Sign up, sign in and sign out work in a browser against the composed stack
+- [ ] The web server passes the `Host` header on unchanged, so the cross-site check still works

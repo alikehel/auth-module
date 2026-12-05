@@ -33,10 +33,10 @@ A **Visitor** can **Sign up** with an email, a name and a password, and is signe
 ### Sign in
 
 12. As a user, I want to sign in with my email and password, so that I can reach the application page.
-13. As a user, I want one message when either the email or the password is wrong, so that nobody can find out which emails have accounts.
+13. As a user, I want one message when either the email or the password is wrong, so that the sign-in form does not confirm which emails have accounts.
 14. As a user, I want to be told to wait when I have tried too many times, so that I know why I am blocked and for how long.
 15. As a user, I want a link from sign in to sign up, so that I can create an account if I don't have one.
-16. As a user, I want to stay signed in when I reload the page or come back tomorrow, so that I don't sign in on every visit.
+16. As a user, I want to stay signed in when I reload the page or come back within a day, so that I don't sign in on every visit.
 
 ### Application page
 
@@ -94,16 +94,19 @@ Lengths are counted the way JavaScript counts string length. A valid email is wh
 
 ### API contract
 
-All routes are under `/api`, except the health routes. Bodies are JSON.
+The auth, user and documentation routes are under `/api`. The two health routes are not: they are for the container runtime, are served on the API's own port and keep the health library's body. Request bodies are JSON, at most 10 kB.
 
-| Route                     | Access    | Success                                     | Failures                                                               |
-| ------------------------- | --------- | ------------------------------------------- | ---------------------------------------------------------------------- |
-| `POST /api/auth/sign-up`  | Public    | `201` with the user, and the session cookie | `400 validation_failed`, `409 email_taken`, `429 rate_limited`         |
-| `POST /api/auth/sign-in`  | Public    | `200` with the user, and the session cookie | `400 validation_failed`, `401 invalid_credentials`, `429 rate_limited` |
-| `POST /api/auth/sign-out` | Public    | `204`, and the cookie is cleared            | `401 missing_credentials`                                              |
-| `GET /api/users/me`       | Protected | `200` with the user                         | `401 missing_credentials`                                              |
-| `GET /health/live`        | Public    | `200`                                       |                                                                        |
-| `GET /health/ready`       | Public    | `200` when MongoDB answers                  | `503` with the health report                                           |
+| Route                     | Access    | Success                                     | Failures                                           |
+| ------------------------- | --------- | ------------------------------------------- | -------------------------------------------------- |
+| `POST /api/auth/sign-up`  | Public    | `201` with the user, and the session cookie | `400 validation_failed`, `409 email_taken`         |
+| `POST /api/auth/sign-in`  | Public    | `200` with the user, and the session cookie | `400 validation_failed`, `401 invalid_credentials` |
+| `POST /api/auth/sign-out` | Public    | `204`, and the cookie is cleared            | `401 missing_credentials`                          |
+| `GET /api/users/me`       | Protected | `200` with the user                         | `401 missing_credentials`                          |
+| `GET /api/docs`           | Public    | `200` when the documentation is on          | `404 not_found` when it is off                     |
+| `GET /health/live`        | Public    | `200`                                       |                                                    |
+| `GET /health/ready`       | Public    | `200` when MongoDB answers                  | `503` with the health report                       |
+
+Every `/api` route can also answer `429 rate_limited`, and every `POST` can answer `403 forbidden` to a request from another site. Both are described below.
 
 Sign out is public so that the guard lets the request through and the handler can answer for itself. It answers `401` when the request carries no live session: no cookie, an unknown one or an expired one. Signing out twice therefore gives `204`, then `401`, and the web app treats both as signed out.
 
@@ -121,38 +124,39 @@ Every error has NestJS's standard body, always with an `errorCode`, the framewor
 }
 ```
 
-`issues` is present only for validation errors, one entry per broken rule. The codes are `validation_failed`, `missing_credentials` (no live session; the authentication package's own code), `invalid_credentials`, `email_taken`, `forbidden`, `not_found`, `rate_limited` and `internal_error`. An unexpected error answers `500 internal_error` with no detail; the detail goes to the log. The health report keeps the health library's own body.
+`issues` is present only for validation errors, one entry per broken rule. The codes the API sets itself are `validation_failed`, `invalid_credentials` and `email_taken`. `missing_credentials` (no live session) is the authentication package's own. An error with no code of its own gets the name of its status: `not_found`, `forbidden`, `bad_request` for a body that is not JSON, `payload_too_large` for one over the limit. Two statuses get a clearer name: `429` is `rate_limited` and `500` is `internal_error`. An unexpected error answers `500 internal_error` with no detail; the detail goes to the log.
 
 ### Accounts and passwords
 
-- A taken email is detected by the unique index on the email, not by looking the email up first, so two sign-ups racing for one email cannot both succeed.
-- Passwords are hashed with scrypt through the authentication package's hasher, at its default cost.
+- A taken email is detected by the unique index on the email, not by looking the email up first, so two sign-ups racing for one email cannot both succeed. The API waits for that index to exist before it accepts requests.
+- Passwords are hashed with scrypt through the authentication package's hasher, at its default cost (N = 2^17, r = 8, p = 1, about 128 MiB of memory for each hash). The hasher normalises a password to Unicode NFKC first, so the same password typed on another keyboard still matches.
 - Sign in checks the password even when the email is unknown, against a dummy hash, so both failures take the same time and give the same answer.
 - Sign up does reveal that an email has an account, through `email_taken`. This is accepted: hiding it means answering every sign up the same way and emailing the owner, and email is out of scope. The sign-up rate limit slows bulk probing.
 
 ### Sessions
 
 - The cookie holds a random token. The database stores only its SHA-256, so a leaked sessions collection cannot be replayed.
-- The cookie is `__Host-sid`: `HttpOnly`, `SameSite=Lax`, `Secure`, `Path=/`, with a `Max-Age` of 7 days. One environment variable turns `Secure` off for a demo served over plain HTTP; the cookie is then named `sid`, because browsers refuse the `__Host-` prefix without `Secure`.
+- The cookie is `__Host-sid`: `HttpOnly`, `SameSite=Lax`, `Secure`, `Path=/`, with a `Max-Age` of 7 days. One environment variable turns `Secure` off for a demo served over plain HTTP; the cookie is then named `sid`, because browsers refuse the `__Host-` prefix without `Secure`, and the API logs a warning at startup.
 - A session ends 7 days after sign in, or after 1 day without a request that carries it, whichever comes first. Activity is written to the database at most once a minute per session.
 - Signing in or signing up deletes the session named by the cookie the browser sent, if any. Sessions in other browsers are left alone.
-- Sessions are documents in MongoDB. A TTL index on the 7-day expiry removes them. The 1-day idle limit is checked when a session is read.
+- Sessions are documents in MongoDB. Whether a session is live is decided on every request, from its expiry, its last activity and the API's own clock. A TTL index on the expiry only deletes documents that are already dead.
 - The session store implements the authentication package's contract. Recording activity and deleting a session are each a single conditional write, so a request racing a sign-out cannot bring a session back.
-- A deleted user loses access on the next request, because the user is loaded on every protected request.
+- The user is loaded on every protected request, so an account removed from the database loses access on its next request.
 
 ### Cross-site requests
 
 - The web app and the API share one origin, so there is no CORS.
-- A `POST`, `PUT`, `PATCH` or `DELETE` from another origin is refused with `403 forbidden` on every route, public ones included, and the session cookie is ignored on it. The origin is judged from the `Sec-Fetch-Site`, `Origin` and `Host` headers. A client that sends none of them, such as curl, is not a browser and is let through.
+- A `POST`, `PUT`, `PATCH` or `DELETE` that a browser sends from another origin is refused with `403 forbidden` before any handler runs, on every route, public ones included. This is NestJS's built-in check, `app.enableCsrfProtection()`. The authentication package also ignores the session cookie on such a request, as a second line.
+- The origin is judged from `Sec-Fetch-Site`. Browsers send it only to HTTPS sites and to localhost, so without it the `Origin` header is compared with the `Host` header the API receives. The dev server and the web server therefore pass `Host` on as the browser sent it. A client that sends neither header, such as curl, is not a browser and is let through.
 - This is what stops another site from signing a browser in to an attacker's account, as well as from acting as the signed-in user.
 
 ### Rate limits
 
-- Every route: 100 requests a minute per IP address.
+- Every route: 100 requests a minute per IP address, counted for each route on its own.
 - Sign in: 5 attempts per 15 minutes per email and IP address together, and 30 per 15 minutes per IP address.
 - Sign up: 10 per 15 minutes per IP address.
 - Every request to a route counts, successful or not, in fixed windows. The email in the key is the normalised one.
-- A refused request gets `429 rate_limited` with a `Retry-After` header in seconds, which the web app turns into "try again in N minutes".
+- A refused request gets `429 rate_limited` with a `Retry-After` header in whole seconds, whichever limit was hit. The web app turns it into "try again in N minutes".
 - The client address is the connection's, or the one a trusted proxy forwards. How many proxies to trust is configuration: none in development, one behind the web server in Docker.
 - The health routes are not rate limited.
 - Counters live in the API's memory, which is correct for one instance only.
@@ -161,7 +165,7 @@ Every error has NestJS's standard body, always with an `errorCode`, the framewor
 
 - One JSON line per request: request id, method, route, status, duration, the user id when signed in, and the auth outcome when there is one (for example sign in with invalid credentials).
 - Never logged: passwords, cookies, session tokens, emails, request bodies.
-- The request id is returned in a response header and accepted from an incoming one when it is well formed.
+- The request id is returned in the `X-Request-Id` response header. An incoming `X-Request-Id` is reused when it is 1 to 64 letters, digits, dots, underscores or hyphens, and replaced otherwise.
 
 ### Configuration
 
@@ -177,6 +181,8 @@ Every error has NestJS's standard body, always with an `errorCode`, the framewor
 
 - Routes: `/sign-up`, `/sign-in` and `/` (the application page).
 - The current user comes from `GET /api/users/me`, cached by the query library. Nothing about the session is stored in JavaScript.
+- Sign up and sign in put the user they return into that cache. Sign out empties it and goes to `/sign-in`, on `204` and on `401` alike. The current user is fetched again when the window regains focus, which is how an expired session is noticed.
+- Only a `401` from the current-user request means "visitor". Any other failure shows an error with a retry, not the sign-in page.
 - Route guards run before a page renders: `/` needs a user, and the two auth pages need a visitor.
 - Forms validate with the shared schemas on blur and on submit. Server errors are mapped by `errorCode`: `email_taken` on the email field, `invalid_credentials` and `rate_limited` above the form, `issues` on their fields. A `401 missing_credentials` on any other request sends the user to the sign-in page.
 - Black-only theme (`#000` background), Geist as the font, described in `DESIGN.md` at the repository root before the pages are built.
@@ -190,12 +196,12 @@ Every error has NestJS's standard body, always with an `errorCode`, the framewor
 
 ## Testing Decisions
 
-A good test here goes through a public interface and asserts what a caller can observe: a parsed value, an HTTP response, a rendered page. It does not reach into the database or mock a module of this project. Expected values come from this spec, not from the code.
+A good test here goes through a public interface and asserts what a caller can observe: a parsed value, an HTTP response, a rendered page. It does not reach into the database or mock a module of this project, with one exception: a storage check reads the stored user and session after a sign up and asserts that neither the password nor the cookie's token appears in them. Expected values come from this spec, not from the code.
 
 Seams, highest first:
 
 1. **The whole stack through a browser.** One journey: sign up, see the application page, sign out, sign in again. Plus the redirects for a visitor and for a signed-in user. Catches wiring between the web app, the proxy, the API and MongoDB. Does not cover every error case.
-2. **The API over HTTP, against a real MongoDB.** Every route in the contract table and every failure listed there, plus cookie attributes, the cross-site refusal, session expiry and the rate limits. This is where most of the behaviour is pinned down.
+2. **The API over HTTP, against a real MongoDB.** Every route in the contract table and every failure listed there, plus cookie attributes, the cross-site refusal, session expiry and the rate limits. Also: two simultaneous sign-ups for one email give exactly one `201` and one `409`, and a cookie copied before sign-out gets `401` after it. This is where most of the behaviour is pinned down. The tests build the application with the same setup function `main.ts` calls, each test starts its own application so in-memory counters start at zero, and the 15-minute, 1-day and 7-day marks are crossed by moving the clock, never by waiting.
 3. **The session store, through the authentication package's contract suite**, with its concurrency cases on. Catches a store that reads and then writes where one conditional write is needed.
 4. **The shared schemas, through their parse functions.** Every row of the field rules table, with boundary values.
 5. **The two forms as rendered components**, with the network replaced at the HTTP boundary. Field errors, the password checklist, the mapping of server error codes, and the disabled state while submitting.
@@ -203,6 +209,23 @@ Seams, highest first:
 Prior art: the end-to-end test the Nest CLI generated in the API (a real Nest application driven by Supertest) and the schema tests in the shared package.
 
 Password hashing runs at a cheap cost in tests, as the package's documentation recommends, so the suites stay fast.
+
+## Alternatives Considered
+
+- **JWTs assembled by hand, or an auth framework.** Rejected in `docs/adr/0001-server-side-sessions-not-jwts.md`.
+- **class-validator DTOs on the API and a separate schema in the web app.** Rejected in `docs/adr/0002-one-set-of-zod-schemas.md`.
+- **The API on its own origin, with CORS.** Rejected in `docs/adr/0003-one-origin-for-web-and-api.md`.
+- **Rate limit counters in MongoDB or Redis.** Not needed for one instance. The cost is that counters reset when the API restarts.
+- **A limit on sign-in attempts per email from any address.** It would stop guessing that is spread over many addresses, and it would also let anyone keep a user from signing in by failing on purpose. Without a way to unlock an account by email, that trade is not worth it yet.
+
+## Risks and Limits
+
+- The session store is written against the authentication package's contract. The package version is pinned, and the contract tests are what would catch a change on upgrade.
+- A password hash is slow and memory-hungry on purpose, so sign up and sign in are the cheapest way to load the API. The limits per IP address are the only brake.
+- Sign-in guessing is limited per IP address. Guesses for one email spread over many addresses are slowed only by those limits.
+- Sign up confirms which emails have accounts. The sign-up limit is the only brake.
+- There is no email verification, so anyone can sign up with an address they do not own.
+- Rate limit counters live in one process: a second instance would double every limit.
 
 ## Out of Scope
 

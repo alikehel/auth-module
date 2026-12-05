@@ -11,3 +11,4 @@
 - [ ] Signing in replaces the session the browser had
 - [ ] A signed-in user who opens `/sign-in` or `/sign-up` is sent to `/`
 - [ ] The two forms link to each other
+- [ ] A session stops working 7 days after sign in, and after 1 day without a request

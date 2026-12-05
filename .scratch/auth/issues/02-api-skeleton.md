@@ -4,10 +4,10 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] Missing or invalid configuration stops the process at startup with a message naming the variable
-- [ ] `GET /health/live` answers 200; `GET /health/ready` answers 200 with MongoDB up and 503 with it down
-- [ ] An unknown route answers `404 not_found` and an unexpected error answers `500 internal_error` with no detail
-- [ ] A request to `/api` on the web dev server reaches the API
-- [ ] An example environment file lists every variable
+- [x] Missing or invalid configuration stops the process at startup with a message naming the variable
+- [x] `GET /health/live` answers 200; `GET /health/ready` answers 200 with MongoDB up and 503 with it down
+- [x] An unknown route answers `404 not_found` and an unexpected error answers `500 internal_error` with no detail
+- [x] A request to `/api` on the web dev server reaches the API
+- [x] An example environment file lists every variable

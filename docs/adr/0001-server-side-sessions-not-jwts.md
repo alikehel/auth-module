@@ -9,6 +9,6 @@ Being signed in is a server-side **Session** stored in MongoDB and referenced by
 
 ## Consequences
 
-- Every protected request reads the session, then the user, from MongoDB.
+- Every protected request reads the session, then the user, from MongoDB, and at most once a minute writes the session's last activity.
 - The package ships stores for SQL only, so its session store contract is implemented here on Mongoose and checked with the package's own contract tests, races included.
 - A client that cannot hold cookies, such as a mobile app, would need the package's bearer-token mode added next to the cookie.

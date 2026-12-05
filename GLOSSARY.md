@@ -17,7 +17,7 @@ The email and password a **User** signs in with.
 _Avoid_: Login, login details
 
 **Sign up**:
-A **Visitor** creating a **User** from an email, a name and a password.
+A **Visitor** creating a **User** from an email, a name and a password. It starts a **Session**, so no **Sign in** is needed afterwards.
 _Avoid_: Register, create account
 
 **Sign in**:
@@ -29,7 +29,7 @@ A **User** ending their current **Session**.
 _Avoid_: Log out, logout
 
 **Session**:
-The server's record that one browser is signed in as one **User**, from **Sign in** until **Sign out** or expiry.
+The server's record that one browser is signed in as one **User**, from **Sign up** or **Sign in** until **Sign out** or expiry.
 _Avoid_: Token, login
 
 **Protected**:
@@ -37,5 +37,5 @@ Reachable only with a live **Session**. Everything in the API is protected unles
 _Avoid_: Private, secured, guarded
 
 **Application page**:
-The **Protected** page a **User** lands on after **Sign in**, showing the welcome message.
+The **Protected** page a **User** lands on after **Sign up** or **Sign in**, showing the welcome message.
 _Avoid_: Dashboard, home, welcome page

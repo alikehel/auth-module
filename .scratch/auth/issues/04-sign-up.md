@@ -12,3 +12,4 @@
 - [ ] The session store passes the authentication package's contract tests, concurrency cases included
 - [ ] The form shows field errors, the password checklist, the confirm field and the show or hide button, and blocks a double submit
 - [ ] The application page shows "Welcome to the application." and the user's name
+- [ ] The stored user and session hold neither the password nor the cookie's token
