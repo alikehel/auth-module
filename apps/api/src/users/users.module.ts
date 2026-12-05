@@ -1,6 +1,6 @@
 import { Module } from "@nestjs/common";
 import { MongooseModule } from "@nestjs/mongoose";
-import { UserDocument, UserSchema } from "./user.schema.js";
+import { UserDocument, UserSchema } from "./schemas/user.schema.js";
 import { UsersController } from "./users.controller.js";
 import { UsersService } from "./users.service.js";
 

@@ -6,7 +6,7 @@ import {
 import { Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import type { Model } from "mongoose";
-import { SessionDocument } from "./session.schema.js";
+import { SessionDocument } from "./schemas/session.schema.js";
 
 /**
  * Keeps sessions in MongoDB. The authentication package ships no MongoDB store, only the contract

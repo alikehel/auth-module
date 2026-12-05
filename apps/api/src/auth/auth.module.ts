@@ -4,7 +4,7 @@ import { UsersModule } from "../users/users.module.js";
 import { AuthController } from "./auth.controller.js";
 import { MongoSessionStore } from "./mongo-session.store.js";
 import { SessionAuth } from "./session-auth.provider.js";
-import { SessionDocument, SessionSchema } from "./session.schema.js";
+import { SessionDocument, SessionSchema } from "./schemas/session.schema.js";
 
 @Module({
     imports: [
