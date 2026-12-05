@@ -69,7 +69,8 @@ apps/web/src
 packages/shared/src             field rules, the user and the error body, as Zod schemas
 docker/                         nginx config for the web image
 docs/adr                        the decisions that are hard to undo, and why
-docs/auth                       the spec and the tickets the build followed
+docs/specs                      the spec the build followed
+docs/tickets                    the tickets the spec was cut into
 ```
 
 ```text
