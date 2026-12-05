@@ -40,7 +40,7 @@ The web app is at <http://localhost:5173> and the API at <http://localhost:3000>
 | `pnpm --filter @auth-module/shared test` | Tests for the field rules                                         |
 | `pnpm --filter web e2e`                  | The browser tests, against the Docker stack on port 8080          |
 
-The browser tests need a browser once: `pnpm --filter web exec playwright install --only-shell chromium`.
+The browser tests need a browser once: `pnpm --filter web exec playwright install --only-shell chromium`. They sign up real accounts, so the sign-up rate limit applies to them too: after a few runs within 15 minutes, `docker compose restart api` resets the counters.
 
 ## How it is built
 

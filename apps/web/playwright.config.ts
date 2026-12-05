@@ -11,11 +11,11 @@ export default defineConfig({
     testDir: "e2e",
     testMatch: "**/*.spec.ts",
 
-    fullyParallel: true,
     forbidOnly: isCI,
     retries: isCI ? 2 : 0,
-    // Each worker signs up one account, and the API allows 10 sign-ups per 15 minutes per address.
-    workers: 2,
+    // One worker, so one shared account per run. The API allows 10 sign-ups per 15 minutes per
+    // address, and that limit applies to these tests like to anyone else.
+    workers: 1,
 
     reporter: isCI ? [["html", { open: "never" }], ["github"]] : [["list"]],
 

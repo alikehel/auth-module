@@ -24,7 +24,7 @@ interface TestFixtures {
 }
 
 interface WorkerFixtures {
-    /** An account that exists before the test starts, signed up once per worker through the API. */
+    /** An account that exists before the test starts, signed up once per run through the API. */
     account: Account & { session: Session };
 }
 
@@ -36,9 +36,15 @@ export const test = base.extend<TestFixtures, WorkerFixtures>({
             });
             const account = newAccount(`worker-${workerInfo.workerIndex}`);
             const response = await api.post("/api/auth/sign-up", { data: account });
+            if (response.status() === 429) {
+                throw new Error(
+                    "The API's sign-up limit (10 per 15 minutes per address) is used up by earlier runs. " +
+                        "Wait, or reset its counters with `docker compose restart api`.",
+                );
+            }
             if (response.status() !== 201) {
                 throw new Error(
-                    `Could not sign up the worker account: ${response.status()} ${await response.text()}`,
+                    `Could not sign up the shared account: ${response.status()} ${await response.text()}`,
                 );
             }
             // The cookie the API set. Tests that only need to be signed in start from it.
