@@ -41,7 +41,7 @@ export function SignInForm({ onSignedIn }: { onSignedIn: () => void }) {
                 }
             }}
         >
-            <FieldGroup>
+            <FieldGroup className="gap-6">
                 <FormAlert message={failure.message} />
                 <form.Field name="email" validators={{ onChange: emailSchema }}>
                     {(field) => (

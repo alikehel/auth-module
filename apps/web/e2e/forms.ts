@@ -8,7 +8,7 @@ export async function signUp(page: Page, account: Account): Promise<void> {
     await page.getByLabel("Email").fill(account.email);
     await page.getByLabel("Password", { exact: true }).fill(account.password);
     await page.getByLabel("Confirm password").fill(account.password);
-    await page.getByRole("button", { name: "Create account" }).click();
+    await page.getByRole("button", { name: "Sign up" }).click();
 }
 
 /** Opens the sign-in page, fills the form and sends it. */

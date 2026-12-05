@@ -11,11 +11,11 @@ export const Route = createFileRoute("/sign-up")({
 
 function SignUpPage() {
     const navigate = useNavigate();
-    usePageTitle("Create an account");
+    usePageTitle("Sign up");
 
     return (
         <AuthPage
-            title="Create an account"
+            title="Sign up"
             description="Enter your details to get started."
             footer={
                 <p>

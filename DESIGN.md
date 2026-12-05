@@ -38,7 +38,7 @@ All text meets WCAG AA (4.5:1) on black, and most of it meets AAA.
 
 - One centred column, at most 384px wide, with 24px of page padding, so it fits a 360px phone without scrolling sideways.
 - Spacing steps of 4px. 24px between form sections, 8px between a label and its field.
-- Corners: 10px on cards, 8px on fields and buttons.
+- Corners: 14px on cards, 10px on fields and buttons.
 
 ## Components
 
@@ -54,7 +54,7 @@ Built from shadcn/ui (`radix-nova` style) in `apps/web/src/components/ui`: `Card
 
 | State      | Look                                                                                                      |
 | ---------- | --------------------------------------------------------------------------------------------------------- |
-| Hover      | Primary button dims to 80%. Links underline.                                                              |
+| Hover      | Primary button dims to 80%. Links are underlined at all times, so they never depend on colour alone.      |
 | Focus      | 3px ring in `ring` at 50%, on every interactive element, for keyboard focus only.                         |
 | Invalid    | `destructive` border and ring on the field, error text below, `aria-invalid` set.                         |
 | Submitting | The button shows a spinner and a verb in progress ("Signing in…") and ignores clicks. Fields stay filled. |
@@ -62,7 +62,7 @@ Built from shadcn/ui (`radix-nova` style) in `apps/web/src/components/ui`: `Card
 
 ## Words
 
-- Sentence case everywhere. Buttons say what they do: "Create account", "Sign in", "Sign out".
+- Sentence case everywhere. Buttons say what they do: "Sign up", "Sign in", "Sign out".
 - Errors say what to do next, not what went wrong inside: "Use at least 8 characters", "Invalid email or password".
 - The vocabulary is the one in `GLOSSARY.md`: sign up, sign in, sign out. Never "log in" or "register".
 

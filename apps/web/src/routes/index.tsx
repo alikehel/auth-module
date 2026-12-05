@@ -20,7 +20,7 @@ function ApplicationPage() {
     const { data: user } = useQuery(currentUserQuery);
     const [isSigningOut, setIsSigningOut] = useState(false);
     const [failure, setFailure] = useState<string>();
-    usePageTitle("Welcome");
+    usePageTitle("Application");
 
     // The one way out of this page: the user signed out here, or the session ended (expired,
     // or signed out in another tab) and the next check came back as a visitor.
@@ -49,7 +49,7 @@ function ApplicationPage() {
         <main className="flex min-h-svh items-center justify-center p-6">
             <div className="flex w-full max-w-sm flex-col items-center gap-6 text-center">
                 <div className="flex flex-col gap-2">
-                    <h1 className="text-2xl font-semibold tracking-tight">
+                    <h1 className="text-3xl font-semibold tracking-tight">
                         Welcome to the application.
                     </h1>
                     <p className="text-sm text-muted-foreground">

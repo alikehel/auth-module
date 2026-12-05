@@ -56,7 +56,7 @@ export function SignUpForm({ onSignedUp }: { onSignedUp: () => void }) {
                 }
             }}
         >
-            <FieldGroup>
+            <FieldGroup className="gap-6">
                 <FormAlert message={failure.message} />
                 <form.Field name="name" validators={{ onChange: nameSchema }}>
                     {(field) => (
@@ -105,7 +105,7 @@ export function SignUpForm({ onSignedUp }: { onSignedUp: () => void }) {
                         onChange: ({ value, fieldApi }) =>
                             value === fieldApi.form.getFieldValue("password")
                                 ? undefined
-                                : { message: "The two passwords differ" },
+                                : { message: "Enter the same password in both fields" },
                     }}
                 >
                     {(field) => (
@@ -121,8 +121,8 @@ export function SignUpForm({ onSignedUp }: { onSignedUp: () => void }) {
                     {(isSubmitting) => (
                         <SubmitButton
                             isSubmitting={isSubmitting}
-                            label="Create account"
-                            submittingLabel="Creating account…"
+                            label="Sign up"
+                            submittingLabel="Signing up…"
                         />
                     )}
                 </form.Subscribe>

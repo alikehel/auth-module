@@ -21,7 +21,7 @@ function SignInPage() {
                 <p>
                     New here?{" "}
                     <Link to="/sign-up" className="text-foreground underline underline-offset-4">
-                        Create an account
+                        Sign up
                     </Link>
                 </p>
             }

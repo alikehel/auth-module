@@ -21,7 +21,7 @@ async function fillIn(user: ReturnType<typeof userEvent.setup>, confirmPassword 
 }
 
 const submit = (user: ReturnType<typeof userEvent.setup>) =>
-    user.click(screen.getByRole("button", { name: "Create account" }));
+    user.click(screen.getByRole("button", { name: "Sign up" }));
 
 const alerts = () => screen.queryAllByRole("alert").map((alert) => alert.textContent);
 
@@ -73,7 +73,7 @@ describe("the sign-up form", () => {
         await fillIn(user, "Analytical-Engine-1844");
         await submit(user);
 
-        expect(alerts()).toEqual(["The two passwords differ"]);
+        expect(alerts()).toEqual(["Enter the same password in both fields"]);
         expect(fetchMock).not.toHaveBeenCalled();
         expect(onSignedUp).not.toHaveBeenCalled();
     });
@@ -165,7 +165,7 @@ describe("the sign-up form", () => {
         await submit(user);
 
         const button = screen.getByRole("button", {
-            name: "Creating account…",
+            name: "Signing up…",
         }) as HTMLButtonElement;
         expect(button.disabled).toBe(true);
         await user.click(button);
