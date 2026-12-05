@@ -6,7 +6,7 @@ import {
 } from "@nestjs/authentication";
 import { Injectable } from "@nestjs/common";
 import { useLogger } from "evlog/nestjs";
-import { UsersService } from "../users/users.service.js";
+import { UsersService } from "../../users/users.service.js";
 
 // Tells the authentication package what a user is here, so its decorators and services are typed.
 declare module "@nestjs/authentication" {

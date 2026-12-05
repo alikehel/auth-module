@@ -1,7 +1,7 @@
 import { authenticationStoreContract } from "@nestjs/authentication/testing";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import { afterAll, beforeAll, describe, it } from "vite-plus/test";
-import { MongoSessionStore } from "../src/modules/auth/mongo-session.store.js";
+import { MongoSessionStore } from "../src/modules/auth/stores/mongo-session.store.js";
 import { createApp } from "./support/app.js";
 
 /**
