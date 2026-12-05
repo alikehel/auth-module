@@ -26,11 +26,13 @@ You need Node.js 22.18 or newer (CI and the images run 26, the version in `.node
 ```bash
 pnpm install
 cp apps/api/.env.example apps/api/.env
-docker compose up -d mongo
+docker compose -f compose.yaml -f compose.dev.yaml up -d mongo
 pnpm dev
 ```
 
 The web app is at <http://localhost:5173> and the API at <http://localhost:3000>. The dev server passes `/api` on to the API, so the browser sees one origin in development too.
+
+`compose.dev.yaml` publishes MongoDB on `127.0.0.1:27017` for the dev server and the API tests. Without it, as in `docker compose up --build`, only the API container can reach MongoDB.
 
 | Command                                  | What it does                                                      |
 | ---------------------------------------- | ----------------------------------------------------------------- |

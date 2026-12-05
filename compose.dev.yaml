@@ -1,0 +1,8 @@
+# Adds what development needs to compose.yaml: MongoDB published on this machine only, for the
+# dev server and the API tests.
+#
+#   docker compose -f compose.yaml -f compose.dev.yaml up -d mongo
+services:
+    mongo:
+        ports:
+            - "127.0.0.1:27017:27017"

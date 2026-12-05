@@ -1,9 +1,6 @@
 services:
     mongo:
         image: mongo:8.0
-        ports:
-            # Reachable from this machine only, for the dev server and the tests.
-            - "127.0.0.1:27017:27017"
         volumes:
             - mongo-data:/data/db
         healthcheck:
