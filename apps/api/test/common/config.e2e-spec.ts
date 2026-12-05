@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 /** Starts the application as a fresh import, because the environment is read when the root module is loaded. */
 async function start(): Promise<void> {
     vi.resetModules();
-    const { AppModule } = await import("../src/app.module.js");
+    const { AppModule } = await import("../../src/app.module.js");
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
     await moduleRef.close();
 }

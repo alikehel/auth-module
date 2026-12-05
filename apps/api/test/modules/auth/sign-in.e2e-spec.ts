@@ -1,8 +1,8 @@
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request, { type Response } from "supertest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { createApp } from "./support/app.js";
-import { ada, sessionCookie, setCookieHeader, signUp } from "./support/auth.js";
+import { createApp } from "../../support/app.js";
+import { ada, sessionCookie, setCookieHeader, signUp } from "../../support/auth.js";
 
 const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;

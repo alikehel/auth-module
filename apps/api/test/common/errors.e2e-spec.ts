@@ -4,7 +4,7 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
 import { z } from "zod";
-import { createApp } from "./support/app.js";
+import { createApp } from "../support/app.js";
 
 const SECRET = "mongodb://admin:hunter2@db.internal";
 

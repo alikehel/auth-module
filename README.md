@@ -53,7 +53,8 @@ apps/api/src
                                 its kind (schemas/, providers/, stores/)
   common/                       app-wide code, one folder per concern (config, errors,
                                 logging, openapi, rate-limiting)
-apps/api/test                   end-to-end tests, one file per behaviour
+apps/api/test                   end-to-end tests, laid out like src (common/, modules/), with
+                                their helpers in support/
 apps/e2e                        browser tests, against the running stack
 apps/web/src
   routes/                       the pages: /sign-up, /sign-in and / (guards and layout only)

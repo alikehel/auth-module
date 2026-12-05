@@ -1,7 +1,7 @@
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
-import { createApp, mongoConnection } from "./support/app.js";
+import { createApp, mongoConnection } from "../../support/app.js";
 
 describe("health routes", () => {
     let app: NestExpressApplication;

@@ -4,9 +4,9 @@ import type { NestExpressApplication } from "@nestjs/platform-express";
 import { initLogger } from "evlog";
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test";
-import { loggerConfig } from "../src/common/logging/logging.config.js";
-import { createApp } from "./support/app.js";
-import { ada, sessionCookie, signUp } from "./support/auth.js";
+import { loggerConfig } from "../../src/common/logging/logging.config.js";
+import { createApp } from "../support/app.js";
+import { ada, sessionCookie, signUp } from "../support/auth.js";
 
 type LogEvent = Record<string, any>;
 

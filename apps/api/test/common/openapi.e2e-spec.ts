@@ -6,8 +6,8 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test";
 /** Starts the application as a fresh import, because the environment is read when the root module is loaded. */
 async function start(): Promise<NestExpressApplication> {
     vi.resetModules();
-    const { AppModule } = await import("../src/app.module.js");
-    const { configureApp } = await import("../src/app.setup.js");
+    const { AppModule } = await import("../../src/app.module.js");
+    const { configureApp } = await import("../../src/app.setup.js");
     const moduleRef = await Test.createTestingModule({ imports: [AppModule] }).compile();
     const app = moduleRef.createNestApplication<NestExpressApplication>();
     configureApp(app);

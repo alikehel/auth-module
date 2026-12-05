@@ -1,8 +1,8 @@
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
-import { createApp } from "./support/app.js";
-import { ada, sessionCookie, signUp } from "./support/auth.js";
+import { createApp } from "../support/app.js";
+import { ada, sessionCookie, signUp } from "../support/auth.js";
 
 const forbidden = { statusCode: 403, error: "Forbidden", errorCode: "forbidden" };
 

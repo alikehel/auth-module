@@ -1,8 +1,8 @@
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it } from "vite-plus/test";
-import { createApp } from "./support/app.js";
-import { sessionCookie, signUp } from "./support/auth.js";
+import { createApp } from "../../support/app.js";
+import { sessionCookie, signUp } from "../../support/auth.js";
 
 describe("POST /api/auth/sign-out", () => {
     let app: NestExpressApplication;
