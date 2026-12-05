@@ -8,10 +8,20 @@ import {
 import { Public, SignInService, Authenticate } from "@nestjs/authentication";
 import { Body, Controller, HttpCode, Post, UnauthorizedException } from "@nestjs/common";
 import { SkipThrottle, Throttle } from "@nestjs/throttler";
+import {
+    ApiCookieAuth,
+    ApiCreatedResponse,
+    ApiNoContentResponse,
+    ApiOkResponse,
+    ApiOperation,
+    ApiTags,
+} from "@nestjs/swagger";
 import { useLogger } from "evlog/nestjs";
+import { ApiError, ApiWriteRefusals, SESSION, userDoc } from "../docs/docs.js";
 import { UsersService } from "../users/users.service.js";
 import { SIGN_IN_LIMITS, SIGN_UP_LIMITS } from "./rate-limits.js";
 
+@ApiTags("auth")
 @Public()
 @Controller("auth")
 export class AuthController {
@@ -23,6 +33,14 @@ export class AuthController {
     // Every sign up names a new email, so only the limit per IP address applies.
     @SkipThrottle({ account: true })
     @Throttle(SIGN_UP_LIMITS)
+    @ApiOperation({ summary: "Create an account and sign in" })
+    @ApiCreatedResponse({
+        description: "The new user. The session cookie is set.",
+        schema: userDoc,
+    })
+    @ApiError(400, "`validation_failed`: a field breaks a rule. `issues` names each one.")
+    @ApiError(409, "`email_taken`: the email already has an account.")
+    @ApiWriteRefusals()
     @Post("sign-up")
     async signUp(@Body({ schema: signUpSchema }) body: SignUp): Promise<User> {
         recordAuth("sign_up", "failure");
@@ -34,6 +52,14 @@ export class AuthController {
     }
 
     @Throttle(SIGN_IN_LIMITS)
+    @ApiOperation({ summary: "Sign in with email and password" })
+    @ApiOkResponse({ description: "The user. The session cookie is set.", schema: userDoc })
+    @ApiError(400, "`validation_failed`: a field breaks a rule. `issues` names each one.")
+    @ApiError(
+        401,
+        "`invalid_credentials`: the same answer for an unknown email and a wrong password.",
+    )
+    @ApiWriteRefusals()
     @Post("sign-in")
     @HttpCode(200)
     async signIn(@Body({ schema: signInSchema }) body: SignIn): Promise<User> {
@@ -53,6 +79,11 @@ export class AuthController {
 
     /** The guard lets a request without a session through, and this handler answers for itself. */
     @Authenticate({ optional: true })
+    @ApiOperation({ summary: "End the session" })
+    @ApiCookieAuth(SESSION)
+    @ApiNoContentResponse({ description: "The session is deleted and the cookie cleared." })
+    @ApiError(401, "`missing_credentials`: there was no session to end.")
+    @ApiWriteRefusals()
     @Post("sign-out")
     @HttpCode(204)
     async signOut(): Promise<void> {

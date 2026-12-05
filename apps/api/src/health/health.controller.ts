@@ -1,6 +1,7 @@
 import { Public } from "@nestjs/authentication";
 import { Controller, Get, UseFilters } from "@nestjs/common";
 import { BaseExceptionFilter } from "@nestjs/core";
+import { ApiTags } from "@nestjs/swagger";
 import { SkipThrottle } from "@nestjs/throttler";
 import { HealthCheck, HealthCheckService, MongooseHealthIndicator } from "@nestjs/terminus";
 
@@ -8,6 +9,7 @@ import { HealthCheck, HealthCheckService, MongooseHealthIndicator } from "@nestj
 @UseFilters(BaseExceptionFilter)
 @Public()
 @SkipThrottle()
+@ApiTags("health")
 @Controller("health")
 export class HealthController {
     constructor(

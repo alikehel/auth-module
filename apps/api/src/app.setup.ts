@@ -1,6 +1,7 @@
 import { ConfigService } from "@nestjs/config";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import type { Env } from "./config/env.js";
+import { setUpDocs } from "./docs/docs.js";
 import { configureLogging } from "./logging/logging.js";
 import { requestId } from "./logging/request-id.js";
 
@@ -21,4 +22,7 @@ export function configureApp(app: NestExpressApplication): void {
     app.useBodyParser("json", { limit: "10kb" });
     // Close the HTTP server and the MongoDB connection on SIGTERM and SIGINT.
     app.enableShutdownHooks();
+    if (config.get("API_DOCS", { infer: true })) {
+        setUpDocs(app);
+    }
 }

@@ -17,6 +17,7 @@ describe("environment", () => {
             NODE_ENV: "development",
             PORT: 3000,
             COOKIE_SECURE: true,
+            API_DOCS: false,
             TRUST_PROXY: 0,
         });
     });
