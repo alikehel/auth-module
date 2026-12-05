@@ -7,22 +7,29 @@
         "dev": "nest start --watch",
         "build": "nest build",
         "start": "node dist/main.js",
-        "test": "vp test run --project unit",
+        "test": "vp test run",
+        "test:unit": "vp test run --project unit",
         "test:e2e": "vp test run --project e2e",
         "test:cov": "vp test run --coverage"
     },
     "dependencies": {
         "@auth-module/shared": "workspace:*",
         "@nestjs/common": "^12.0.1",
+        "@nestjs/config": "catalog:",
         "@nestjs/core": "^12.0.1",
+        "@nestjs/mongoose": "catalog:",
         "@nestjs/platform-express": "^12.0.1",
+        "@nestjs/terminus": "catalog:",
+        "mongoose": "catalog:",
         "reflect-metadata": "^0.2.2",
-        "rxjs": "^7.8.1"
+        "rxjs": "^7.8.1",
+        "zod": "catalog:"
     },
     "devDependencies": {
         "@nestjs/cli": "^12.0.0",
         "@nestjs/schematics": "^12.0.0",
         "@nestjs/testing": "^12.0.1",
+        "@standard-schema/spec": "catalog:",
         "@types/express": "^5.0.0",
         "@types/node": "catalog:",
         "@types/supertest": "^7.0.0",
