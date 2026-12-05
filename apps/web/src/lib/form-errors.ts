@@ -10,6 +10,15 @@ export interface FormFailure {
 
 export const NO_FAILURE: FormFailure = { fields: {} };
 
+/** The failure without what the API said about one field: the user has started to fix it. */
+export function withoutField(failure: FormFailure, name: string): FormFailure {
+    if (!(name in failure.fields)) {
+        return failure;
+    }
+    const { [name]: _fixed, ...fields } = failure.fields;
+    return { ...failure, fields };
+}
+
 /** Turns what the API answered into what the form shows. It branches on the error code, never on wording. */
 export function toFormFailure(error: unknown): FormFailure {
     if (!(error instanceof ApiError)) {

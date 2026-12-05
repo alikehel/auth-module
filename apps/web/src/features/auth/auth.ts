@@ -1,7 +1,7 @@
 import type { SignInInput, SignUpInput, User } from "@auth-module/shared";
 import { type QueryClient, queryOptions } from "@tanstack/react-query";
 import { redirect } from "@tanstack/react-router";
-import { api, ApiError } from "./api";
+import { api, ApiError } from "@/lib/api";
 
 /**
  * Who is signed in, or `null` for a visitor. This query is the only place the app keeps that:

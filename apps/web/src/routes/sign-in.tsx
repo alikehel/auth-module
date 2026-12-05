@@ -1,8 +1,8 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
-import { AuthPage } from "@/components/auth-page";
-import { SignInForm } from "@/components/sign-in-form";
-import { requireVisitor } from "@/lib/auth";
-import { usePageTitle } from "@/lib/dom";
+import { AuthPage } from "@/features/auth/auth-page";
+import { SignInForm } from "@/features/auth/sign-in-form";
+import { requireVisitor } from "@/features/auth/auth";
+import { usePageTitle } from "@/hooks/use-page-title";
 
 export const Route = createFileRoute("/sign-in")({
     beforeLoad: ({ context }) => requireVisitor(context.queryClient),

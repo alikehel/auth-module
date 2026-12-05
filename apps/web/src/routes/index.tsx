@@ -1,11 +1,10 @@
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { FormAlert } from "@/components/form-alert";
-import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
-import { currentUserQuery, requireUser, signOut } from "@/lib/auth";
-import { usePageTitle } from "@/lib/dom";
+import { BusyButton } from "@/components/form/busy-button";
+import { FormAlert } from "@/components/form/form-alert";
+import { currentUserQuery, requireUser, signOut } from "@/features/auth/auth";
+import { usePageTitle } from "@/hooks/use-page-title";
 
 export const Route = createFileRoute("/")({
     beforeLoad: async ({ context }) => {
@@ -58,15 +57,14 @@ function ApplicationPage() {
                     </p>
                 </div>
                 <FormAlert message={failure} />
-                <Button
+                <BusyButton
                     variant="outline"
                     onClick={handleSignOut}
-                    disabled={isSigningOut}
-                    aria-busy={isSigningOut}
+                    isBusy={isSigningOut}
+                    busyLabel="Signing out…"
                 >
-                    {isSigningOut && <Spinner aria-hidden="true" />}
-                    {isSigningOut ? "Signing out…" : "Sign out"}
-                </Button>
+                    Sign out
+                </BusyButton>
             </div>
         </main>
     );
