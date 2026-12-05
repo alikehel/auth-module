@@ -1,6 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
-import { PageError, PageNotFound, PagePending } from "./components/page-state";
+import { PageError, PageNotFound, PagePending } from "@/components/page/page-state";
 import { routeTree } from "./routeTree.gen";
 
 /** What every route guard can reach. */

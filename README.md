@@ -61,6 +61,7 @@ apps/web/src
     api/                        the current-user query and the calls to sign up, sign in, sign out
     components/                 the two forms and the page around them
   components/form/              form parts any feature can use
+  components/page/              the pending, error and not-found pages
   components/ui/                shadcn/ui components, generated
   hooks/                        hooks any feature can use
   lib/                          the API client and small helpers
