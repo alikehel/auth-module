@@ -39,4 +39,14 @@ export class AuthController {
         await this.signInService.signIn(user.id, { method: "password" });
         return user;
     }
+
+    /** Public, so the guard lets a request without a session through and this handler answers for itself. */
+    @Post("sign-out")
+    @HttpCode(204)
+    async signOut(): Promise<void> {
+        // Deletes the session and clears the cookie. `false` means the request carried no live session.
+        if (!(await this.signInService.signOut())) {
+            throw new UnauthorizedException("Unauthorized", { errorCode: "missing_credentials" });
+        }
+    }
 }
