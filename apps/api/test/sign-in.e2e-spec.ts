@@ -128,4 +128,15 @@ describe("POST /api/auth/sign-in", () => {
 
         expect((await me(cookie)).status).toBe(401);
     });
+
+    it("answers 401, not 500, for a password too long to hash", async () => {
+        await signUp(app);
+
+        const response = await request(app.getHttpServer())
+            .post("/api/auth/sign-in")
+            .send({ email: ada.email, password: `${"\uFDFA".repeat(125)}a1!` })
+            .expect(401);
+
+        expect(response.body.errorCode).toBe("invalid_credentials");
+    });
 });

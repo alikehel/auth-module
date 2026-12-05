@@ -4,6 +4,7 @@ import { ConflictException, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { isValidObjectId, type Model } from "mongoose";
 import { UserRecord } from "./user.schema.js";
+import { ValidationFailedException } from "../errors/validation-failed.exception.js";
 
 /** MongoDB's code for a write that broke a unique index. */
 const DUPLICATE_KEY = 11000;
@@ -21,7 +22,7 @@ export class UsersService {
 
     /** Creates the user, or throws `409 email_taken`. */
     async signUp({ email, name, password }: SignUp): Promise<User> {
-        const passwordHash = await this.passwordHasher.hash(password);
+        const passwordHash = await this.hashNewPassword(password);
         try {
             // No lookup first: the unique index decides, so two requests racing for one email cannot both win.
             return toUser(await this.users.create({ email, name, passwordHash }));
@@ -30,6 +31,23 @@ export class UsersService {
                 throw new ConflictException("This email already has an account", {
                     errorCode: "email_taken",
                 });
+            }
+            throw error;
+        }
+    }
+
+    /**
+     * The schema allows 128 characters, but the hasher counts bytes after normalising, and a few
+     * characters expand a lot. That case is the client's to fix, so it is a 400 like any other rule.
+     */
+    private async hashNewPassword(password: string): Promise<string> {
+        try {
+            return await this.passwordHasher.hash(password);
+        } catch (error) {
+            if (error instanceof RangeError) {
+                throw new ValidationFailedException([
+                    { path: ["password"], message: "Use a shorter password" },
+                ]);
             }
             throw error;
         }

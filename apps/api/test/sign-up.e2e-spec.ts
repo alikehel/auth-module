@@ -171,4 +171,20 @@ describe("POST /api/auth/sign-up", () => {
         expect(stored).not.toContain(token);
         expect(users[0]!.passwordHash).toMatch(/^\$scrypt\$/);
     });
+
+    it("answers 400, not 500, for a password that is short to read and too long to hash", async () => {
+        // 128 characters, which the schema allows, but each of these becomes 18 once the hasher
+        // normalises it, and the hasher refuses more than 4 kB.
+        const password = `${"\uFDFA".repeat(125)}a1!`;
+
+        const response = await request(app.getHttpServer())
+            .post("/api/auth/sign-up")
+            .send({ ...ada, password })
+            .expect(400);
+
+        expect(response.body).toMatchObject({
+            errorCode: "validation_failed",
+            issues: [{ path: "password", message: "Use a shorter password" }],
+        });
+    });
 });
