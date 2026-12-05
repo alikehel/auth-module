@@ -27,6 +27,8 @@ catalog:
     "@standard-schema/spec": ^1.1.0
     "@nestjs/authentication": 1.0.0
     "@nestjs/throttler": ^6.8.0
+    "@tanstack/react-form": ^1.33.6
+    "@tanstack/react-query": ^5.108.4
 overrides:
     vite@*: "catalog:"
     vitest@*: "catalog:"
