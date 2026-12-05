@@ -26,6 +26,7 @@ catalog:
     mongoose: ^9.13.2
     "@standard-schema/spec": ^1.1.0
     "@nestjs/authentication": 1.0.0
+    "@nestjs/throttler": ^6.8.0
 overrides:
     vite@*: "catalog:"
     vitest@*: "catalog:"

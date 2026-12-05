@@ -1,9 +1,11 @@
 import { AuthenticationModule } from "@nestjs/authentication";
 import { Module, StandardSchemaValidationPipe } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
-import { APP_FILTER, APP_PIPE } from "@nestjs/core";
+import { APP_FILTER, APP_GUARD, APP_PIPE } from "@nestjs/core";
 import { MongooseModule } from "@nestjs/mongoose";
+import { ThrottlerModule } from "@nestjs/throttler";
 import { AuthModule } from "./auth/auth.module.js";
+import { RateLimitGuard, rateLimits } from "./auth/rate-limits.js";
 import { type Env, envSchema } from "./config/env.js";
 import { AllExceptionsFilter } from "./errors/all-exceptions.filter.js";
 import { ValidationFailedException } from "./errors/validation-failed.exception.js";
@@ -23,6 +25,7 @@ import { UsersModule } from "./users/users.module.js";
                 serverSelectionTimeoutMS: 5000,
             }),
         }),
+        ThrottlerModule.forRoot(rateLimits),
         // Registers a global guard: every route needs a session unless it is marked @Public().
         AuthenticationModule.forRootAsync({
             inject: [ConfigService],
@@ -40,6 +43,8 @@ import { UsersModule } from "./users/users.module.js";
         HealthModule,
     ],
     providers: [
+        // In the root module, so it runs before the authentication guard and counts refused requests too.
+        { provide: APP_GUARD, useClass: RateLimitGuard },
         { provide: APP_FILTER, useClass: AllExceptionsFilter },
         {
             // Validates every parameter that declares a schema: @Body({ schema }).

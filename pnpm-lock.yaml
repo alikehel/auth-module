@@ -198,6 +198,9 @@ catalogs:
     '@nestjs/terminus':
       specifier: ^12.2.0
       version: 12.2.0
+    '@nestjs/throttler':
+      specifier: ^6.8.0
+      version: 6.8.0
     '@standard-schema/spec':
       specifier: ^1.1.0
       version: 1.1.0
@@ -251,7 +254,7 @@ importers:
     devDependencies:
       vite-plus:
         specifier: 'catalog:'
-        version: 1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2)
+        version: 1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(vitest@5.0.1)
 
   apps/api:
     dependencies:
@@ -279,6 +282,9 @@ importers:
       '@nestjs/terminus':
         specifier: 'catalog:'
         version: 12.2.0(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.6.3)(@nestjs/mongoose@12.0.2(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.6.3)(mongoose@9.13.2(socks@2.8.11))(rxjs@7.8.2))(mongoose@9.13.2(socks@2.8.11))(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/throttler':
+        specifier: 'catalog:'
+        version: 6.8.0(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.6.3)(reflect-metadata@0.2.2)
       mongoose:
         specifier: 'catalog:'
         version: 9.13.2(socks@2.8.11)
@@ -315,7 +321,7 @@ importers:
         version: 7.2.1
       '@vitest/coverage-v8':
         specifier: 'catalog:'
-        version: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
+        version: 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
       source-map-support:
         specifier: ^0.5.21
         version: 0.5.21
@@ -327,10 +333,10 @@ importers:
         version: 6.0.3
       vite-plus:
         specifier: 'catalog:'
-        version: 1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1)
+        version: 1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1)
       vitest:
         specifier: 5.0.1
-        version: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
+        version: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
 
   apps/web:
     dependencies:
@@ -409,7 +415,7 @@ importers:
         version: '@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2)'
       vite-plus:
         specifier: 'catalog:'
-        version: 1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2)
+        version: 1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(vitest@5.0.1)
 
   packages/shared:
     dependencies:
@@ -425,7 +431,7 @@ importers:
         version: 7.0.2
       vite-plus:
         specifier: 'catalog:'
-        version: 1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2)
+        version: 1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(vitest@5.0.1)
 
 packages:
 
@@ -988,6 +994,14 @@ packages:
         optional: true
       '@nestjs/platform-express':
         optional: true
+
+  '@nestjs/throttler@6.8.0':
+    resolution: {integrity: sha512-kApHI/Ycxu3cxz7mcEhth7eeR9+L2GGb2CKpaBU+uAWz6DF4XRK68VWXFDKDA1aVwCdOf7HjYiafvQVG+eD2Gw==}
+    engines: {node: ^20.19.0 || ^22.12.0 || >=24.0.0}
+    peerDependencies:
+      '@nestjs/common': ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0
+      '@nestjs/core': ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0
+      reflect-metadata: ^0.1.13 || ^0.2.0
 
   '@noble/hashes@1.8.0':
     resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
@@ -5338,6 +5352,12 @@ snapshots:
     optionalDependencies:
       '@nestjs/platform-express': 12.6.3(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.6.3)(rxjs@7.8.2)
 
+  '@nestjs/throttler@6.8.0(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/core@12.6.3)(reflect-metadata@0.2.2)':
+    dependencies:
+      '@nestjs/common': 12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      '@nestjs/core': 12.6.3(@nestjs/common@12.6.3(reflect-metadata@0.2.2)(rxjs@7.8.2))(@nestjs/platform-express@12.6.3)(reflect-metadata@0.2.2)(rxjs@7.8.2)
+      reflect-metadata: 0.2.2
+
   '@noble/hashes@1.8.0': {}
 
   '@nodelib/fs.scandir@2.1.5':
@@ -6779,14 +6799,14 @@ snapshots:
       '@rolldown/pluginutils': 1.1.1
       vite: '@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2)'
 
-  '@vitest/browser-preview@5.0.1(@types/node@24.19.4)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)':
+  '@vitest/browser-preview@5.0.1(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)':
     dependencies:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.14(@testing-library/dom@10.4.2)
-      '@vitest/browser': 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
-      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
+      '@vitest/browser': 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
+      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
     transitivePeerDependencies:
-      - '@types/node'
+      - '@vitest/browser'
       - '@vitest/coverage-v8'
       - '@vitest/ui'
       - bufferutil
@@ -6794,33 +6814,34 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/browser-preview@5.0.1(@types/node@24.19.4)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)':
+  '@vitest/browser-preview@5.0.1(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)':
     dependencies:
       '@testing-library/dom': 10.4.2
       '@testing-library/user-event': 14.6.14(@testing-library/dom@10.4.2)
-      '@vitest/browser': 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
-      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
+      '@vitest/browser': 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
+      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
     transitivePeerDependencies:
-      - '@types/node'
+      - '@vitest/browser'
+      - '@vitest/coverage-v8'
+      - '@vitest/ui'
       - bufferutil
       - msw
       - utf-8-validate
       - vite
 
-  '@vitest/browser@5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)':
+  '@vitest/browser@5.0.1(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)':
     dependencies:
       '@blazediff/core': 1.10.0
       '@vitest/mocker': 5.0.1(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
-      '@vitest/ui': 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
+      '@vitest/ui': 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
       '@vitest/utils': 5.0.1
       magic-string: 1.4.5
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
+      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
       ws: 8.23.1
     transitivePeerDependencies:
-      - '@types/node'
       - '@vitest/browser-preview'
       - '@vitest/coverage-v8'
       - '@vitest/ui'
@@ -6829,27 +6850,28 @@ snapshots:
       - utf-8-validate
       - vite
 
-  '@vitest/browser@5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)':
+  '@vitest/browser@5.0.1(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)':
     dependencies:
       '@blazediff/core': 1.10.0
       '@vitest/mocker': 5.0.1(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
-      '@vitest/ui': 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
+      '@vitest/ui': 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
       '@vitest/utils': 5.0.1
       magic-string: 1.4.5
       pngjs: 7.0.0
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
+      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
       ws: 8.23.1
     transitivePeerDependencies:
-      - '@types/node'
       - '@vitest/browser-preview'
+      - '@vitest/coverage-v8'
+      - '@vitest/ui'
       - bufferutil
       - msw
       - utf-8-validate
       - vite
 
-  '@vitest/coverage-v8@5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)':
+  '@vitest/coverage-v8@5.0.1(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)':
     dependencies:
       '@bcoe/v8-coverage': 1.0.2
       '@vitest/istanbul-lib-coverage': 1.0.2
@@ -6859,14 +6881,32 @@ snapshots:
       obug: 2.2.1
       std-env: 4.3.0
       tinyrainbow: 3.2.0
-      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
+      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
     optionalDependencies:
-      '@vitest/browser': 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
+      '@vitest/browser': 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
     transitivePeerDependencies:
-      - '@types/node'
       - '@vitest/browser-preview'
       - '@vitest/ui'
       - vite
+
+  '@vitest/coverage-v8@5.0.1(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)':
+    dependencies:
+      '@bcoe/v8-coverage': 1.0.2
+      '@vitest/istanbul-lib-coverage': 1.0.2
+      '@vitest/istanbul-lib-report': 1.0.2
+      ast-v8-to-istanbul: 1.0.8
+      magicast: 0.5.5
+      obug: 2.2.1
+      std-env: 4.3.0
+      tinyrainbow: 3.2.0
+      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
+    optionalDependencies:
+      '@vitest/browser': 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
+    transitivePeerDependencies:
+      - '@vitest/browser-preview'
+      - '@vitest/ui'
+      - vite
+    optional: true
 
   '@vitest/istanbul-lib-coverage@1.0.2': {}
 
@@ -6905,7 +6945,7 @@ snapshots:
 
   '@vitest/spy@5.0.1': {}
 
-  '@vitest/ui@5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)':
+  '@vitest/ui@5.0.1(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)':
     dependencies:
       '@vitest/utils': 5.0.1
       fflate: 0.8.3
@@ -6913,14 +6953,14 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
+      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
     transitivePeerDependencies:
-      - '@types/node'
+      - '@vitest/browser'
       - '@vitest/browser-preview'
       - '@vitest/coverage-v8'
       - vite
 
-  '@vitest/ui@5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)':
+  '@vitest/ui@5.0.1(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)':
     dependencies:
       '@vitest/utils': 5.0.1
       fflate: 0.8.3
@@ -6928,10 +6968,11 @@ snapshots:
       pathe: 2.0.3
       sirv: 3.0.2
       tinyrainbow: 3.2.0
-      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
+      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
     transitivePeerDependencies:
-      - '@types/node'
+      - '@vitest/browser'
       - '@vitest/browser-preview'
+      - '@vitest/coverage-v8'
       - vite
 
   '@vitest/utils@5.0.1':
@@ -8063,7 +8104,7 @@ snapshots:
       - '@emnapi/core'
       - '@emnapi/runtime'
 
-  oxfmt@0.70.0(vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1)):
+  oxfmt@0.70.0(vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1)):
     dependencies:
       tinypool: 2.1.2
     optionalDependencies:
@@ -8086,9 +8127,9 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.70.0
       '@oxfmt/binding-win32-ia32-msvc': 0.70.0
       '@oxfmt/binding-win32-x64-msvc': 0.70.0
-      vite-plus: 1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1)
+      vite-plus: 1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1)
 
-  oxfmt@0.70.0(vite-plus@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2)):
+  oxfmt@0.70.0(vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(vitest@5.0.1)):
     dependencies:
       tinypool: 2.1.2
     optionalDependencies:
@@ -8111,7 +8152,7 @@ snapshots:
       '@oxfmt/binding-win32-arm64-msvc': 0.70.0
       '@oxfmt/binding-win32-ia32-msvc': 0.70.0
       '@oxfmt/binding-win32-x64-msvc': 0.70.0
-      vite-plus: 1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2)
+      vite-plus: 1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(vitest@5.0.1)
 
   oxlint-tsgolint@7.0.2003:
     optionalDependencies:
@@ -8122,7 +8163,7 @@ snapshots:
       '@oxlint-tsgolint/win32-arm64': 7.0.2003
       '@oxlint-tsgolint/win32-x64': 7.0.2003
 
-  oxlint@1.85.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1)):
+  oxlint@1.85.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1)):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.85.0
       '@oxlint/binding-android-arm64': 1.85.0
@@ -8144,9 +8185,9 @@ snapshots:
       '@oxlint/binding-win32-ia32-msvc': 1.85.0
       '@oxlint/binding-win32-x64-msvc': 1.85.0
       oxlint-tsgolint: 7.0.2003
-      vite-plus: 1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1)
+      vite-plus: 1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1)
 
-  oxlint@1.85.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2)):
+  oxlint@1.85.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(vitest@5.0.1)):
     optionalDependencies:
       '@oxlint/binding-android-arm-eabi': 1.85.0
       '@oxlint/binding-android-arm64': 1.85.0
@@ -8168,7 +8209,7 @@ snapshots:
       '@oxlint/binding-win32-ia32-msvc': 1.85.0
       '@oxlint/binding-win32-x64-msvc': 1.85.0
       oxlint-tsgolint: 7.0.2003
-      vite-plus: 1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2)
+      vite-plus: 1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(vitest@5.0.1)
 
   p-limit@2.3.0:
     dependencies:
@@ -8784,22 +8825,22 @@ snapshots:
 
   vary@1.1.2: {}
 
-  vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1):
+  vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1):
     dependencies:
       '@oxc-project/types': 0.151.0
       '@oxlint/plugins': 1.79.0
-      '@vitest/browser': 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
-      '@vitest/browser-preview': 5.0.1(@types/node@24.19.4)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
+      '@vitest/browser': 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
+      '@vitest/browser-preview': 5.0.1(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
       '@vitest/mocker': 5.0.1(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
       '@vitest/pretty-format': 5.0.1
       '@vitest/snapshot': 5.0.1
       '@vitest/spy': 5.0.1
       '@vitest/utils': 5.0.1
-      oxfmt: 0.70.0(vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1))
-      oxlint: 1.85.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1))
+      oxfmt: 0.70.0(vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1))
+      oxlint: 1.85.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(jiti@2.7.0)(typescript@6.0.3)(vitest@5.0.1))
       oxlint-tsgolint: 7.0.2003
       vite: '@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3)'
-      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
+      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
     optionalDependencies:
       '@voidzero-dev/vite-plus-darwin-arm64': 1.0.0
       '@voidzero-dev/vite-plus-darwin-x64': 1.0.0
@@ -8815,6 +8856,7 @@ snapshots:
       - '@opentelemetry/api'
       - '@types/node'
       - '@vitejs/devtools'
+      - '@vitest/browser'
       - '@vitest/browser-preview'
       - '@vitest/coverage-istanbul'
       - '@vitest/coverage-v8'
@@ -8842,22 +8884,22 @@ snapshots:
       - vitest
       - yaml
 
-  vite-plus@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2):
+  vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(vitest@5.0.1):
     dependencies:
       '@oxc-project/types': 0.151.0
       '@oxlint/plugins': 1.79.0
-      '@vitest/browser': 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
-      '@vitest/browser-preview': 5.0.1(@types/node@24.19.4)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
+      '@vitest/browser': 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
+      '@vitest/browser-preview': 5.0.1(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
       '@vitest/mocker': 5.0.1(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
       '@vitest/pretty-format': 5.0.1
       '@vitest/snapshot': 5.0.1
       '@vitest/spy': 5.0.1
       '@vitest/utils': 5.0.1
-      oxfmt: 0.70.0(vite-plus@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
-      oxlint: 1.85.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
+      oxfmt: 0.70.0(vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(vitest@5.0.1))
+      oxlint: 1.85.0(oxlint-tsgolint@7.0.2003)(vite-plus@1.0.0(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(jiti@2.7.0)(typescript@7.0.2)(vitest@5.0.1))
       oxlint-tsgolint: 7.0.2003
       vite: '@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2)'
-      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
+      vitest: 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
     optionalDependencies:
       '@voidzero-dev/vite-plus-darwin-arm64': 1.0.0
       '@voidzero-dev/vite-plus-darwin-x64': 1.0.0
@@ -8873,6 +8915,8 @@ snapshots:
       - '@opentelemetry/api'
       - '@types/node'
       - '@vitejs/devtools'
+      - '@vitest/browser'
+      - '@vitest/browser-preview'
       - '@vitest/coverage-istanbul'
       - '@vitest/coverage-v8'
       - '@vitest/ui'
@@ -8895,9 +8939,11 @@ snapshots:
       - unplugin-unused
       - unrun
       - utf-8-validate
+      - vite
+      - vitest
       - yaml
 
-  vitest@5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3)):
+  vitest@5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.0.1(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))
@@ -8915,13 +8961,14 @@ snapshots:
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 24.19.4
-      '@vitest/browser-preview': 5.0.1(@types/node@24.19.4)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
-      '@vitest/coverage-v8': 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
-      '@vitest/ui': 5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/coverage-v8@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
+      '@vitest/browser-preview': 5.0.1(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
+      '@vitest/coverage-v8': 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
+      '@vitest/ui': 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@6.0.3))(vitest@5.0.1)
     transitivePeerDependencies:
+      - '@vitest/browser'
       - msw
 
-  vitest@5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2)):
+  vitest@5.0.1(@types/node@24.19.4)(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2)):
     dependencies:
       '@types/chai': 5.2.3
       '@vitest/mocker': 5.0.1(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))
@@ -8939,8 +8986,11 @@ snapshots:
       why-is-node-running: 2.3.0
     optionalDependencies:
       '@types/node': 24.19.4
-      '@vitest/browser-preview': 5.0.1(@types/node@24.19.4)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
+      '@vitest/browser-preview': 5.0.1(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
+      '@vitest/coverage-v8': 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/ui@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
+      '@vitest/ui': 5.0.1(@vitest/browser-preview@5.0.1)(@vitest/browser@5.0.1)(@vitest/coverage-v8@5.0.1)(@voidzero-dev/vite-plus-core@1.0.0(@types/node@24.19.4)(jiti@2.7.0)(typescript@7.0.2))(vitest@5.0.1)
     transitivePeerDependencies:
+      - '@vitest/browser'
       - msw
 
   webidl-conversions@8.0.1: {}
