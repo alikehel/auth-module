@@ -1,3 +1,4 @@
+import { Public } from "@nestjs/authentication";
 import { Body, Controller, ForbiddenException, Get, Post } from "@nestjs/common";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import request from "supertest";
@@ -13,6 +14,7 @@ const widgetSchema = z.object({
 });
 
 /** Routes that exist only here, to make the API fail in each way. */
+@Public()
 @Controller("failures")
 class FailuresController {
     @Get("unexpected")

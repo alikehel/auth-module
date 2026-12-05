@@ -1,11 +1,14 @@
+import { AuthenticationModule } from "@nestjs/authentication";
 import { Module, StandardSchemaValidationPipe } from "@nestjs/common";
 import { ConfigModule, ConfigService } from "@nestjs/config";
 import { APP_FILTER, APP_PIPE } from "@nestjs/core";
 import { MongooseModule } from "@nestjs/mongoose";
+import { AuthModule } from "./auth/auth.module.js";
 import { type Env, envSchema } from "./config/env.js";
 import { AllExceptionsFilter } from "./errors/all-exceptions.filter.js";
 import { ValidationFailedException } from "./errors/validation-failed.exception.js";
 import { HealthModule } from "./health/health.module.js";
+import { UsersModule } from "./users/users.module.js";
 
 @Module({
     imports: [
@@ -20,6 +23,20 @@ import { HealthModule } from "./health/health.module.js";
                 serverSelectionTimeoutMS: 5000,
             }),
         }),
+        // Registers a global guard: every route needs a session unless it is marked @Public().
+        AuthenticationModule.forRootAsync({
+            inject: [ConfigService],
+            useFactory: (config: ConfigService<Env, true>) => ({
+                session: {
+                    // A session ends 7 days after sign in, or after a day without a request.
+                    absoluteTtl: "7d",
+                    idleTtl: "1d",
+                    cookie: { secure: config.get("COOKIE_SECURE", { infer: true }) },
+                },
+            }),
+        }),
+        UsersModule,
+        AuthModule,
         HealthModule,
     ],
     providers: [

@@ -14,6 +14,7 @@
     },
     "dependencies": {
         "@auth-module/shared": "workspace:*",
+        "@nestjs/authentication": "catalog:",
         "@nestjs/common": "^12.0.1",
         "@nestjs/config": "catalog:",
         "@nestjs/core": "^12.0.1",

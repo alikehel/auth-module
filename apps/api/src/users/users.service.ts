@@ -1,0 +1,76 @@
+import type { SignUp, User } from "@auth-module/shared";
+import { PasswordHasher } from "@nestjs/authentication";
+import { ConflictException, Injectable } from "@nestjs/common";
+import { InjectModel } from "@nestjs/mongoose";
+import { isValidObjectId, type Model } from "mongoose";
+import { UserRecord } from "./user.schema.js";
+
+/** MongoDB's code for a write that broke a unique index. */
+const DUPLICATE_KEY = 11000;
+
+/**
+ * Everything that touches user documents. Passwords come in and users come out:
+ * a password hash never leaves this class.
+ */
+@Injectable()
+export class UsersService {
+    constructor(
+        @InjectModel(UserRecord.name) private readonly users: Model<UserRecord>,
+        private readonly passwordHasher: PasswordHasher,
+    ) {}
+
+    /** Creates the user, or throws `409 email_taken`. */
+    async register({ email, name, password }: SignUp): Promise<User> {
+        const passwordHash = await this.passwordHasher.hash(password);
+        try {
+            // No lookup first: the unique index decides, so two requests racing for one email cannot both win.
+            return toUser(await this.users.create({ email, name, passwordHash }));
+        } catch (error) {
+            if (isDuplicateKey(error)) {
+                throw new ConflictException("This email already has an account", {
+                    errorCode: "email_taken",
+                });
+            }
+            throw error;
+        }
+    }
+
+    /** The user, or `null` when the email or the password is wrong. The caller cannot tell which. */
+    async verifyCredentials(email: string, password: string): Promise<User | null> {
+        const found = await this.users.findOne({ email });
+        // With no account, the hasher checks a dummy hash, so an unknown email takes as long as a wrong password.
+        const valid = await this.passwordHasher.verify(password, found?.passwordHash);
+        if (!found || !valid) {
+            return null;
+        }
+        // The cost settings were raised since this hash was stored. Now is the only time the password is known.
+        if (this.passwordHasher.needsRehash(found.passwordHash)) {
+            await this.users.updateOne(
+                { _id: found._id },
+                { passwordHash: await this.passwordHasher.hash(password) },
+            );
+        }
+        return toUser(found);
+    }
+
+    async findById(id: string): Promise<User | null> {
+        if (!isValidObjectId(id)) {
+            return null;
+        }
+        const found = await this.users.findById(id);
+        return found ? toUser(found) : null;
+    }
+}
+
+function toUser(record: UserRecord & { id: string }): User {
+    return {
+        id: record.id,
+        email: record.email,
+        name: record.name,
+        createdAt: record.createdAt.toISOString(),
+    };
+}
+
+function isDuplicateKey(error: unknown): boolean {
+    return error instanceof Error && "code" in error && error.code === DUPLICATE_KEY;
+}

@@ -1,9 +1,11 @@
+import { Public } from "@nestjs/authentication";
 import { Controller, Get, UseFilters } from "@nestjs/common";
 import { BaseExceptionFilter } from "@nestjs/core";
 import { HealthCheck, HealthCheckService, MongooseHealthIndicator } from "@nestjs/terminus";
 
 // A failed check is answered by the framework's own filter, so the body is the health report, not the API's error body.
 @UseFilters(BaseExceptionFilter)
+@Public()
 @Controller("health")
 export class HealthController {
     constructor(

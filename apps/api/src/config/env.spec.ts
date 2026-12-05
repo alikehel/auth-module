@@ -12,7 +12,12 @@ function messagesFor(env: Record<string, string>): string[] {
 
 describe("environment", () => {
     it("fills in the defaults", () => {
-        expect(envSchema.parse(valid)).toEqual({ ...valid, NODE_ENV: "development", PORT: 3000 });
+        expect(envSchema.parse(valid)).toEqual({
+            ...valid,
+            NODE_ENV: "development",
+            PORT: 3000,
+            COOKIE_SECURE: true,
+        });
     });
 
     it("reads the port as a number", () => {

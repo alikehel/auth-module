@@ -7,6 +7,8 @@ export const envSchema = z.object({
     MONGODB_URI: z
         .string()
         .regex(/^mongodb(\+srv)?:\/\/.+/, "Use a mongodb:// or mongodb+srv:// connection string"),
+    // Off only where the app is served over plain HTTP on a host other than localhost.
+    COOKIE_SECURE: z.stringbool().default(true),
 });
 
 export type Env = z.output<typeof envSchema>;

@@ -1,4 +1,5 @@
 import type { Type } from "@nestjs/common";
+import { PasswordHasher } from "@nestjs/authentication";
 import { getConnectionToken } from "@nestjs/mongoose";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import { Test } from "@nestjs/testing";
@@ -15,16 +16,17 @@ interface CreateAppOptions {
 export async function createApp({
     controllers = [],
 }: CreateAppOptions = {}): Promise<NestExpressApplication> {
-    const moduleRef = await Test.createTestingModule({
-        imports: [AppModule],
-        controllers,
-    }).compile();
+    const moduleRef = await Test.createTestingModule({ imports: [AppModule], controllers })
+        // scrypt is slow on purpose. The cheapest cost keeps the suite fast and changes nothing else.
+        .overrideProvider(PasswordHasher)
+        .useValue(new PasswordHasher({ logN: 10 }))
+        .compile();
     const app = moduleRef.createNestApplication<NestExpressApplication>();
     configureApp(app);
     await app.init();
 
     // Documents are deleted rather than the database dropped, so the indexes built at startup stay.
-    const connection = app.get<Connection>(getConnectionToken());
+    const connection = mongoConnection(app);
     await Promise.all(
         Object.values(connection.collections).map((collection) => collection.deleteMany({})),
     );
