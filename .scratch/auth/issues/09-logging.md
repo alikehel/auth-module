@@ -4,7 +4,7 @@
 
 **Blocked by:** 02
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Each line has the request id, method, route, status and duration, plus the user id when signed in and the auth outcome when there is one
 - [ ] A test proves no password, cookie, token or email appears in the output for sign up and sign in

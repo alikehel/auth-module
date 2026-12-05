@@ -4,7 +4,7 @@
 
 **Blocked by:** 01, 02, 03
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `POST /api/auth/sign-up` creates the user, sets the session cookie and returns the user without a password hash
 - [ ] A taken email answers `409 email_taken`, also when two requests race; invalid input answers `400 validation_failed` with `issues`

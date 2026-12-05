@@ -4,7 +4,7 @@
 
 **Blocked by:** 06, 03
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Every interactive state is designed: hover, focus, disabled, loading, error
 - [ ] Errors are tied to their fields and focus moves to the first invalid field

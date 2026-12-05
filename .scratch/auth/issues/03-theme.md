@@ -4,7 +4,7 @@
 
 **Blocked by:** None (can start immediately)
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `DESIGN.md` describes colour, type, spacing, components and states
 - [ ] The theme tokens match it and there is no light theme

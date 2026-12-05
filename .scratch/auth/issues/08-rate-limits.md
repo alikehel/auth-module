@@ -4,7 +4,7 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] The sixth sign-in attempt for one email from one address within 15 minutes answers `429 rate_limited` with `Retry-After`
 - [ ] Sign up and every other route have the limits in the spec; the health routes have none

@@ -4,7 +4,7 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] The web container serves the built app and proxies `/api`
 - [ ] The API image is multi-stage, runs as a non-root user and has a health check

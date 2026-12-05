@@ -4,7 +4,7 @@
 
 **Blocked by:** 05, 06
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] Sign up, see the application page, sign out, sign in again
 - [ ] A visitor opening `/` lands on `/sign-in`; a signed-in user opening `/sign-in` lands on `/`

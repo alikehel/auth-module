@@ -4,7 +4,7 @@
 
 **Blocked by:** 06
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `/api/docs` lists every route with its request body, responses and error codes
 - [ ] The field limits shown come from the shared schemas, not a second copy

@@ -4,7 +4,7 @@
 
 **Blocked by:** 04, 05
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `POST /api/auth/sign-in` answers 200 with the user and the session cookie
 - [ ] An unknown email and a wrong password both answer `401 invalid_credentials` with the same message

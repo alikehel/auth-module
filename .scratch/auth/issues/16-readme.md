@@ -4,7 +4,7 @@
 
 **Blocked by:** 11, 13
 
-**Status:** ready-for-agent
+**Status:** done
 
-- [ ] The README covers running it, the architecture, the security decisions, testing, and what comes next for production
-- [ ] `AI.md` covers what was AI-assisted, what worked, what was corrected and what was decided differently
+- [x] The README covers running it, the architecture, the security decisions, testing, and what comes next for production
+- [x] `AI.md` covers what was AI-assisted, what worked, what was corrected and what was decided differently

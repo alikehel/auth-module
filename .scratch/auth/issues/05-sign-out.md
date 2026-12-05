@@ -4,7 +4,7 @@
 
 **Blocked by:** 04
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] `POST /api/auth/sign-out` answers 204, clears the cookie and deletes the session; a second call answers 401
 - [ ] After signing out, the old cookie no longer works on `GET /api/users/me`

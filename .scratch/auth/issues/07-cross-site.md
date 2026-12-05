@@ -4,7 +4,7 @@
 
 **Blocked by:** 04
 
-**Status:** ready-for-agent
+**Status:** done
 
 - [ ] A `POST` with a cross-site `Origin` or `Sec-Fetch-Site` answers `403 forbidden` on public and protected routes
 - [ ] A `POST` with neither header (curl) is let through
