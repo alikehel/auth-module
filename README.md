@@ -38,9 +38,9 @@ The web app is at <http://localhost:5173> and the API at <http://localhost:3000>
 | `pnpm --filter api test`                 | API tests, against the real MongoDB from `docker compose`         |
 | `pnpm --filter web test`                 | Form tests in a simulated browser                                 |
 | `pnpm --filter @auth-module/shared test` | Tests for the field rules                                         |
-| `pnpm --filter web e2e`                  | The browser journey, against the Docker stack on port 8080        |
+| `pnpm --filter web e2e`                  | The browser tests, against the Docker stack on port 8080          |
 
-The browser journey needs a browser once: `pnpm --filter web exec playwright install --only-shell chromium`.
+The browser tests need a browser once: `pnpm --filter web exec playwright install --only-shell chromium`.
 
 ## How it is built
 
@@ -139,8 +139,8 @@ The same id comes back in the `X-Request-Id` response header, so a user's report
 - **Field rules:** unit tests in `packages/shared`.
 - **API:** end-to-end tests that start the real application against a real MongoDB and send HTTP requests. They cover sign up, sign in, sign out, the session store, expiry, cross-site refusal, rate limits, the error body, logging, the docs and startup with a bad configuration.
 - **Forms:** component tests that render the real forms and replace only `fetch`.
-- **Browser journey:** Playwright signs up, reloads, signs out and signs in again against the Docker images.
-- **CI** runs all of it on every push: one job for build, checks and tests, one for the journey against the Docker stack.
+- **Browser tests:** Playwright drives a real browser against the Docker images: sign up, sign in, the protected page and its redirects, sign out. Nothing is mocked.
+- **CI** runs all of it on every push: one job for build, checks and tests, one for the browser tests against the Docker stack.
 
 ## What comes next for production
 

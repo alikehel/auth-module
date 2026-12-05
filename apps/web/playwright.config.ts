@@ -1,17 +1,36 @@
 import { defineConfig, devices } from "@playwright/test";
 
+const isCI = Boolean(process.env.CI);
+
 /**
- * The browser journey runs against a running app: the Docker stack by default
- * (`docker compose up --build`), or any other address given in E2E_BASE_URL.
+ * Browser tests against a running app. Nothing is mocked: the pages, the web server, the API and
+ * MongoDB are the real ones. The app is the Docker stack by default (`docker compose up --build`),
+ * or any other address given in E2E_BASE_URL, which is why there is no `webServer` entry here.
  */
 export default defineConfig({
     testDir: "e2e",
-    forbidOnly: Boolean(process.env.CI),
-    retries: process.env.CI ? 1 : 0,
-    reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
+    testMatch: "**/*.spec.ts",
+
+    fullyParallel: true,
+    forbidOnly: isCI,
+    retries: isCI ? 2 : 0,
+    // Each worker signs up one account, and the API allows 10 sign-ups per 15 minutes per address.
+    workers: 2,
+
+    reporter: isCI ? [["html", { open: "never" }], ["github"]] : [["list"]],
+
+    timeout: 30_000,
+    expect: { timeout: 5_000 },
+
     use: {
         baseURL: process.env.E2E_BASE_URL ?? "http://localhost:8080",
-        trace: "retain-on-failure",
+        actionTimeout: 10_000,
+        navigationTimeout: 15_000,
+        trace: "on-first-retry",
+        screenshot: "only-on-failure",
+        locale: "en-US",
     },
+
+    // One browser on purpose: every extra project signs up more accounts against the same limit.
     projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
 });

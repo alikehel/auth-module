@@ -39,7 +39,7 @@ jobs:
             - run: vp run ready
 
     journey:
-        name: Browser journey against the Docker images
+        name: Browser tests against the Docker images
         runs-on: ubuntu-latest
         timeout-minutes: 20
         steps:
