@@ -6,7 +6,7 @@ import { MongooseModule } from "@nestjs/mongoose";
 import { EvlogModule } from "evlog/nestjs";
 import { ThrottlerModule } from "@nestjs/throttler";
 import { AuthModule } from "./auth/auth.module.js";
-import { RateLimitGuard, rateLimits } from "./auth/rate-limits.js";
+import { RateLimitGuard, rateLimits } from "./rate-limiting/rate-limits.js";
 import { type Env, envSchema } from "./config/env.js";
 import { AllExceptionsFilter } from "./errors/all-exceptions.filter.js";
 import { ValidationFailedException } from "./errors/validation-failed.exception.js";

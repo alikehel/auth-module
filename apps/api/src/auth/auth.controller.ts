@@ -17,9 +17,9 @@ import {
     ApiTags,
 } from "@nestjs/swagger";
 import { useLogger } from "evlog/nestjs";
-import { ApiError, ApiWriteRefusals, SESSION, userDoc } from "../docs/docs.js";
+import { ApiError, ApiWriteRefusals, SESSION_COOKIE_AUTH, userDoc } from "../openapi/openapi.js";
 import { UsersService } from "../users/users.service.js";
-import { SIGN_IN_LIMITS, SIGN_UP_LIMITS } from "./rate-limits.js";
+import { SIGN_IN_LIMITS, SIGN_UP_LIMITS } from "../rate-limiting/rate-limits.js";
 
 @ApiTags("auth")
 @Public()
@@ -64,7 +64,7 @@ export class AuthController {
     @HttpCode(200)
     async signIn(@Body({ schema: signInSchema }) body: SignIn): Promise<User> {
         recordAuth("sign_in", "failure");
-        const user = await this.users.verifyCredentials(body.email, body.password);
+        const user = await this.users.verifyCredentials(body);
         if (!user) {
             // One answer for an unknown email and for a wrong password, so neither says which emails have accounts.
             throw new UnauthorizedException("Invalid email or password", {
@@ -80,7 +80,7 @@ export class AuthController {
     /** The guard lets a request without a session through, and this handler answers for itself. */
     @Authenticate({ optional: true })
     @ApiOperation({ summary: "End the session" })
-    @ApiCookieAuth(SESSION)
+    @ApiCookieAuth(SESSION_COOKIE_AUTH)
     @ApiNoContentResponse({ description: "The session is deleted and the cookie cleared." })
     @ApiError(401, "`missing_credentials`: there was no session to end.")
     @ApiWriteRefusals()

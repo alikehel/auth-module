@@ -5,7 +5,7 @@ import { ApiResponse, DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 import { z } from "zod";
 
 /** The name the document gives the session cookie as a way to authenticate. */
-export const SESSION = "session";
+export const SESSION_COOKIE_AUTH = "session";
 
 /**
  * Request bodies need nothing here: the document builder reads the same shared schema the
@@ -70,7 +70,7 @@ export function setUpDocs(app: NestExpressApplication, sessionCookie: string): v
                 "HttpOnly cookie, so after signing in here the protected routes work in this page too.",
         )
         .setVersion("1.0")
-        .addCookieAuth(sessionCookie, { type: "apiKey", in: "cookie" }, SESSION)
+        .addCookieAuth(sessionCookie, { type: "apiKey", in: "cookie" }, SESSION_COOKIE_AUTH)
         .build();
     SwaggerModule.setup("api/docs", app, () => SwaggerModule.createDocument(app, config));
 }

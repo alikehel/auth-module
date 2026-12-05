@@ -1,7 +1,7 @@
 import { ConfigService } from "@nestjs/config";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import type { Env } from "./config/env.js";
-import { setUpDocs } from "./docs/docs.js";
+import { setUpDocs } from "./openapi/openapi.js";
 import { configureLogging } from "./logging/logging.js";
 import { requestId } from "./logging/request-id.js";
 

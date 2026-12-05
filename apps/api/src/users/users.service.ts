@@ -1,9 +1,9 @@
-import type { SignUp, User } from "@auth-module/shared";
+import type { SignIn, SignUp, User } from "@auth-module/shared";
 import { PasswordHasher } from "@nestjs/authentication";
 import { ConflictException, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { isValidObjectId, type Model } from "mongoose";
-import { UserRecord } from "./user.schema.js";
+import { UserDocument } from "./user.schema.js";
 import { ValidationFailedException } from "../errors/validation-failed.exception.js";
 
 /** MongoDB's code for a write that broke a unique index. */
@@ -16,7 +16,7 @@ const DUPLICATE_KEY = 11000;
 @Injectable()
 export class UsersService {
     constructor(
-        @InjectModel(UserRecord.name) private readonly users: Model<UserRecord>,
+        @InjectModel(UserDocument.name) private readonly users: Model<UserDocument>,
         private readonly passwordHasher: PasswordHasher,
     ) {}
 
@@ -54,7 +54,7 @@ export class UsersService {
     }
 
     /** The user, or `null` when the email or the password is wrong. The caller cannot tell which. */
-    async verifyCredentials(email: string, password: string): Promise<User | null> {
+    async verifyCredentials({ email, password }: SignIn): Promise<User | null> {
         const found = await this.users.findOne({ email });
         // With no account, the hasher checks a dummy hash, so an unknown email takes as long as a wrong password.
         const valid = await this.passwordHasher.verify(password, found?.passwordHash);
@@ -80,12 +80,12 @@ export class UsersService {
     }
 }
 
-function toUser(record: UserRecord & { id: string }): User {
+function toUser(document: UserDocument & { id: string }): User {
     return {
-        id: record.id,
-        email: record.email,
-        name: record.name,
-        createdAt: record.createdAt.toISOString(),
+        id: document.id,
+        email: document.email,
+        name: document.name,
+        createdAt: document.createdAt.toISOString(),
     };
 }
 
