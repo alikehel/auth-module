@@ -33,7 +33,7 @@ jobs:
             # Installs Vite+, Node.js and the dependencies, with the package cache.
             - uses: voidzero-dev/setup-vp@v1.22.0
               with:
-                  node-version: "26"
+                  node-version-file: .node-version
                   cache: true
             # Builds every package, checks formatting, lint and types, then runs every test.
             - run: vp run ready
@@ -46,7 +46,7 @@ jobs:
             - uses: actions/checkout@v7.0.1
             - uses: voidzero-dev/setup-vp@v1.22.0
               with:
-                  node-version: "26"
+                  node-version-file: .node-version
                   cache: true
             # The same images and the same compose file a person would run.
             - run: docker compose up --build --detach --wait

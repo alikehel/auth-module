@@ -21,7 +21,7 @@ This starts three containers: MongoDB, the API, and an nginx server that serves 
 
 ## Develop
 
-You need Node.js 22.18 or newer, pnpm and Docker.
+You need Node.js 26 (the version in `.node-version`), pnpm and Docker.
 
 ```bash
 pnpm install
@@ -45,11 +45,21 @@ The browser tests need a browser once: `pnpm --filter web exec playwright instal
 ## How it is built
 
 ```text
-apps/web          React app: /sign-up, /sign-in and / (the application page)
-apps/api          NestJS API
-packages/shared   Zod schemas and types for sign up, sign in and the user
-docker/           nginx config for the web image
-docs/adr          The decisions that are hard to undo, and why
+apps/api/src
+  auth/  users/  health/        one folder per feature: module, controller, service, schema
+  config/  errors/  logging/    one folder per cross-cutting concern
+  rate-limiting/  openapi/
+apps/api/test                   end-to-end tests, one file per behaviour
+apps/web/src
+  routes/                       the pages: /sign-up, /sign-in and / (guards and layout only)
+  features/auth/                the two forms, the current-user query, sign up, sign in, sign out
+  components/form/              form parts any feature can use
+  components/ui/                shadcn/ui components, generated
+  lib/  hooks/                  the API client and small helpers
+apps/web/e2e                    browser tests
+packages/shared/src             field rules, the user and the error body, as Zod schemas
+docker/                         nginx config for the web image
+docs/adr                        the decisions that are hard to undo, and why
 ```
 
 ```text
