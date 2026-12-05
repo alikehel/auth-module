@@ -4,7 +4,7 @@ import { ConflictException, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
 import { isValidObjectId, type Model } from "mongoose";
 import { UserDocument } from "./user.schema.js";
-import { ValidationFailedException } from "../errors/validation-failed.exception.js";
+import { ValidationFailedException } from "../common/errors/validation-failed.exception.js";
 
 /** MongoDB's code for a write that broke a unique index. */
 const DUPLICATE_KEY = 11000;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { envSchema } from "./env.js";
+import { envSchema } from "./env.schema.js";
 
 const valid = { MONGODB_URI: "mongodb://127.0.0.1:27017/auth-module" };
 

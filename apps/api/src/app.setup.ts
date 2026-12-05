@@ -1,9 +1,9 @@
 import { ConfigService } from "@nestjs/config";
 import type { NestExpressApplication } from "@nestjs/platform-express";
-import type { Env } from "./config/env.js";
-import { setUpDocs } from "./openapi/openapi.js";
-import { configureLogging } from "./logging/logging.js";
-import { requestId } from "./logging/request-id.js";
+import type { Env } from "./common/config/env.schema.js";
+import { configureDocs } from "./common/openapi/openapi.setup.js";
+import { configureLogging } from "./common/logging/logging.config.js";
+import { requestId } from "./common/logging/request-id.middleware.js";
 
 /** Everything done to the application before it listens. The tests call it too, so they run what production runs. */
 export function configureApp(app: NestExpressApplication): void {
@@ -24,6 +24,6 @@ export function configureApp(app: NestExpressApplication): void {
     app.enableShutdownHooks();
     if (config.get("API_DOCS", { infer: true })) {
         // The authentication package names the cookie `__Host-sid` when it is Secure and `sid` when it is not.
-        setUpDocs(app, config.get("COOKIE_SECURE", { infer: true }) ? "__Host-sid" : "sid");
+        configureDocs(app, config.get("COOKIE_SECURE", { infer: true }) ? "__Host-sid" : "sid");
     }
 }

@@ -18,9 +18,14 @@ import {
     ApiTags,
 } from "@nestjs/swagger";
 import { useLogger } from "evlog/nestjs";
-import { ApiError, ApiWriteRefusals, SESSION_COOKIE_AUTH, userDoc } from "../openapi/openapi.js";
+import {
+    ApiError,
+    ApiWriteRefusals,
+    SESSION_COOKIE_AUTH,
+    userDoc,
+} from "../common/openapi/openapi.decorators.js";
 import { UsersService } from "../users/users.service.js";
-import { SIGN_IN_LIMITS, SIGN_UP_LIMITS } from "../rate-limiting/rate-limits.js";
+import { SIGN_IN_LIMITS, SIGN_UP_LIMITS } from "../common/rate-limiting/rate-limits.config.js";
 
 @ApiTags("auth")
 @Public()

@@ -6,11 +6,12 @@ import { MongooseModule } from "@nestjs/mongoose";
 import { EvlogModule } from "evlog/nestjs";
 import { ThrottlerModule } from "@nestjs/throttler";
 import { AuthModule } from "./auth/auth.module.js";
-import { RateLimitGuard, rateLimits } from "./rate-limiting/rate-limits.js";
-import { type Env, envSchema } from "./config/env.js";
-import { AllExceptionsFilter } from "./errors/all-exceptions.filter.js";
-import { ValidationFailedException } from "./errors/validation-failed.exception.js";
-import { requestLogging } from "./logging/logging.js";
+import { RateLimitGuard } from "./common/rate-limiting/rate-limit.guard.js";
+import { rateLimits } from "./common/rate-limiting/rate-limits.config.js";
+import { type Env, envSchema } from "./common/config/env.schema.js";
+import { AllExceptionsFilter } from "./common/errors/all-exceptions.filter.js";
+import { ValidationFailedException } from "./common/errors/validation-failed.exception.js";
+import { requestLogging } from "./common/logging/logging.config.js";
 import { HealthModule } from "./health/health.module.js";
 import { UsersModule } from "./users/users.module.js";
 

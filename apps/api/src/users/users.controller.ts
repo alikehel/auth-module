@@ -2,7 +2,12 @@ import type { User } from "@auth-module/shared";
 import { CurrentUser } from "@nestjs/authentication";
 import { Controller, Get } from "@nestjs/common";
 import { ApiCookieAuth, ApiOkResponse, ApiOperation, ApiTags } from "@nestjs/swagger";
-import { ApiError, ApiRateLimited, SESSION_COOKIE_AUTH, userDoc } from "../openapi/openapi.js";
+import {
+    ApiError,
+    ApiRateLimited,
+    SESSION_COOKIE_AUTH,
+    userDoc,
+} from "../common/openapi/openapi.decorators.js";
 
 @ApiTags("users")
 @Controller("users")

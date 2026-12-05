@@ -1,15 +1,6 @@
 import { emailSchema } from "@auth-module/shared";
-import type { ExecutionContext } from "@nestjs/common";
-import { Injectable } from "@nestjs/common";
-import {
-    minutes,
-    normalizeIp,
-    ThrottlerException,
-    ThrottlerGuard,
-    type ThrottlerLimitDetail,
-    type ThrottlerModuleOptions,
-} from "@nestjs/throttler";
-import { type Env, envSchema } from "../config/env.js";
+import { minutes, normalizeIp, type ThrottlerModuleOptions } from "@nestjs/throttler";
+import { type Env, envSchema } from "../config/env.schema.js";
 
 interface RequestLike {
     ip?: string;
@@ -60,19 +51,3 @@ export const SIGN_IN_LIMITS = {
 export const SIGN_UP_LIMITS = {
     default: { ttl: minutes(15), limit: limit("RATE_LIMIT_SIGN_UP") },
 };
-
-@Injectable()
-export class RateLimitGuard extends ThrottlerGuard {
-    /** Answers 429 with one `Retry-After` header, whichever counter refused the request. */
-    protected override throwThrottlingException(
-        context: ExecutionContext,
-        detail: ThrottlerLimitDetail,
-    ): Promise<void> {
-        // The library names the header after the counter (`Retry-After-account`), which no client looks for.
-        const response = context
-            .switchToHttp()
-            .getResponse<{ header(name: string, value: string): void }>();
-        response.header("Retry-After", String(detail.timeToBlockExpire));
-        throw new ThrottlerException("Too many attempts. Try again later.");
-    }
-}

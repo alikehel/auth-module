@@ -49,8 +49,8 @@ The browser tests need a browser once: `pnpm --filter e2e exec playwright instal
 ```text
 apps/api/src
   auth/  users/  health/        one folder per feature: module, controller, service, schema
-  config/  errors/  logging/    one folder per cross-cutting concern
-  rate-limiting/  openapi/
+  common/                       app-wide code, one folder per concern (config, errors,
+                                logging, openapi, rate-limiting)
 apps/api/test                   end-to-end tests, one file per behaviour
 apps/e2e                        browser tests, against the running stack
 apps/web/src
