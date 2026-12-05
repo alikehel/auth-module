@@ -12,7 +12,7 @@ export default defineConfig({
     },
     test: {
         environment: "jsdom",
-        include: ["src/**/*.test.{ts,tsx}"],
+        include: ["src/**/*.spec.{ts,tsx}"],
         setupFiles: ["src/test/setup.ts"],
     },
     plugins: lazyPlugins(() => [
