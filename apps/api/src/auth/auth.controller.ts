@@ -1,4 +1,5 @@
 import {
+    errorCodes,
     type SignIn,
     signInSchema,
     type SignUp,
@@ -68,7 +69,7 @@ export class AuthController {
         if (!user) {
             // One answer for an unknown email and for a wrong password, so neither says which emails have accounts.
             throw new UnauthorizedException("Invalid email or password", {
-                errorCode: "invalid_credentials",
+                errorCode: errorCodes.invalidCredentials,
             });
         }
         // Also deletes the session this browser had before, which defends against session fixation.
@@ -90,7 +91,9 @@ export class AuthController {
         // Deletes the session and clears the cookie. `false` means the request carried no live session.
         recordAuth("sign_out", "failure");
         if (!(await this.signInService.signOut())) {
-            throw new UnauthorizedException("Unauthorized", { errorCode: "missing_credentials" });
+            throw new UnauthorizedException("Unauthorized", {
+                errorCode: errorCodes.missingCredentials,
+            });
         }
         recordAuth("sign_out", "success");
     }

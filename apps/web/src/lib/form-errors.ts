@@ -1,3 +1,4 @@
+import { errorCodes } from "@auth-module/shared";
 import { ApiError } from "./api";
 
 export interface FormFailure {
@@ -15,18 +16,18 @@ export function toFormFailure(error: unknown): FormFailure {
         return { message: "Something went wrong. Try again.", fields: {} };
     }
     switch (error.code) {
-        case "email_taken":
+        case errorCodes.emailTaken:
             return { fields: { email: ["This email already has an account. Sign in instead."] } };
-        case "validation_failed": {
+        case errorCodes.validationFailed: {
             const fields: Record<string, string[]> = {};
             for (const issue of error.issues) {
                 (fields[issue.path] ??= []).push(issue.message);
             }
             return { fields };
         }
-        case "invalid_credentials":
+        case errorCodes.invalidCredentials:
             return { message: "Invalid email or password.", fields: {} };
-        case "rate_limited":
+        case errorCodes.rateLimited:
             return {
                 message: `Too many attempts. Try again ${waitFor(error.retryAfter)}.`,
                 fields: {},

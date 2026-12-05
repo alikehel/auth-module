@@ -1,4 +1,4 @@
-import { userSchema } from "@auth-module/shared";
+import { errorBodySchema, userSchema } from "@auth-module/shared";
 import { applyDecorators } from "@nestjs/common";
 import type { NestExpressApplication } from "@nestjs/platform-express";
 import { ApiResponse, DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
@@ -14,32 +14,7 @@ export const SESSION_COOKIE_AUTH = "session";
  */
 export const userDoc = z.toJSONSchema(userSchema, { target: "openapi-3.0" }) as Record<string, any>;
 
-const errorDoc = {
-    type: "object",
-    required: ["statusCode", "error", "message", "errorCode"],
-    properties: {
-        statusCode: { type: "integer", example: 400 },
-        error: { type: "string", example: "Bad Request" },
-        message: { type: "string", example: "Validation failed" },
-        errorCode: {
-            type: "string",
-            description: "Stable and machine-readable: branch on this, not on the message.",
-            example: "validation_failed",
-        },
-        issues: {
-            type: "array",
-            description: "Only with `validation_failed`: one entry per broken rule.",
-            items: {
-                type: "object",
-                required: ["path", "message"],
-                properties: {
-                    path: { type: "string", example: "password" },
-                    message: { type: "string", example: "Add at least one number" },
-                },
-            },
-        },
-    },
-};
+const errorDoc = z.toJSONSchema(errorBodySchema, { target: "openapi-3.0" }) as Record<string, any>;
 
 /** Documents one error answer. Every error has the same body. */
 export function ApiError(status: number, description: string) {

@@ -1,4 +1,4 @@
-import type { SignIn, SignUp, User } from "@auth-module/shared";
+import { errorCodes, type SignIn, type SignUp, type User } from "@auth-module/shared";
 import { PasswordHasher } from "@nestjs/authentication";
 import { ConflictException, Injectable } from "@nestjs/common";
 import { InjectModel } from "@nestjs/mongoose";
@@ -29,7 +29,7 @@ export class UsersService {
         } catch (error) {
             if (isDuplicateKey(error)) {
                 throw new ConflictException("This email already has an account", {
-                    errorCode: "email_taken",
+                    errorCode: errorCodes.emailTaken,
                 });
             }
             throw error;

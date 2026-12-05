@@ -1,7 +1,4 @@
-export interface Issue {
-    path: string;
-    message: string;
-}
+import { errorBodySchema, type Issue } from "@auth-module/shared";
 
 /** An error answer from the API, or a request that never reached it (`status` 0). */
 export class ApiError extends Error {
@@ -51,14 +48,14 @@ export async function api<T = void>(
         return (response.status === 204 ? undefined : await response.json()) as T;
     }
 
-    // A proxy can answer with a page that is not JSON, so nothing about the body is assumed.
-    const error = ((await response.json().catch(() => null)) ?? {}) as Record<string, unknown>;
+    // A proxy can answer with a page that is not the API's error body, so the body is checked, not assumed.
+    const error = errorBodySchema.safeParse(await response.json().catch(() => null));
     const retryAfter = Number(response.headers.get("Retry-After"));
     throw new ApiError(
         response.status,
-        typeof error.errorCode === "string" ? error.errorCode : "unknown_error",
-        typeof error.message === "string" ? error.message : "Something went wrong. Try again.",
-        Array.isArray(error.issues) ? (error.issues as Issue[]) : [],
+        error.success ? error.data.errorCode : "unknown_error",
+        error.success ? error.data.message : "Something went wrong. Try again.",
+        error.success ? error.data.issues : [],
         Number.isFinite(retryAfter) && retryAfter > 0 ? retryAfter : undefined,
     );
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test";
-import { passwordRules, signInSchema, signUpSchema, userSchema } from "../src/index.ts";
+import { passwordRules, signInSchema, signUpSchema, userSchema } from "./index.ts";
 
 const valid = { email: "ada@example.com", name: "Ada Lovelace", password: "Abcdef1!" };
 
