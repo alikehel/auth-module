@@ -1,1 +1,4 @@
 * text=auto eol=lf
+
+# Keep the agent skills out of GitHub's language stats.
+.claude/skills/** linguist-vendored
