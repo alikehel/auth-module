@@ -12,5 +12,44 @@ services:
             timeout: 5s
             retries: 12
 
+    # `docker compose up --build` serves the whole app at http://localhost:8080.
+    api:
+        build:
+            context: .
+            target: api
+        environment:
+            NODE_ENV: production
+            MONGODB_URI: mongodb://mongo:27017/auth-module
+            # One proxy (the web server) sits in front, so the client address is read from X-Forwarded-For.
+            TRUST_PROXY: "1"
+            # This demo is served over plain HTTP. Behind HTTPS, remove this line: the default is true.
+            COOKIE_SECURE: "false"
+            API_DOCS: "true"
+        depends_on:
+            mongo:
+                condition: service_healthy
+        init: true
+        read_only: true
+        cap_drop: [ALL]
+        security_opt: ["no-new-privileges:true"]
+        # Hashing one password takes about 128 MiB, and four can run at once.
+        mem_limit: 768m
+        restart: unless-stopped
+
+    web:
+        build:
+            context: .
+            target: web
+        ports:
+            - "8080:8080"
+        depends_on:
+            api:
+                condition: service_healthy
+        read_only: true
+        tmpfs: [/tmp]
+        cap_drop: [ALL]
+        security_opt: ["no-new-privileges:true"]
+        restart: unless-stopped
+
 volumes:
     mongo-data:
