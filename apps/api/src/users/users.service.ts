@@ -20,7 +20,7 @@ export class UsersService {
     ) {}
 
     /** Creates the user, or throws `409 email_taken`. */
-    async register({ email, name, password }: SignUp): Promise<User> {
+    async signUp({ email, name, password }: SignUp): Promise<User> {
         const passwordHash = await this.passwordHasher.hash(password);
         try {
             // No lookup first: the unique index decides, so two requests racing for one email cannot both win.

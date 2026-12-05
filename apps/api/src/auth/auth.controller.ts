@@ -33,7 +33,7 @@ export class AuthController {
     // Every sign up names a new email, so only the limit per IP address applies.
     @SkipThrottle({ account: true })
     @Throttle(SIGN_UP_LIMITS)
-    @ApiOperation({ summary: "Create an account and sign in" })
+    @ApiOperation({ summary: "Sign up and start a session" })
     @ApiCreatedResponse({
         description: "The new user. The session cookie is set.",
         schema: userDoc,
@@ -44,7 +44,7 @@ export class AuthController {
     @Post("sign-up")
     async signUp(@Body({ schema: signUpSchema }) body: SignUp): Promise<User> {
         recordAuth("sign_up", "failure");
-        const user = await this.users.register(body);
+        const user = await this.users.signUp(body);
         // Creates the session and sets the cookie on the response.
         await this.signInService.signIn(user.id, { method: "password" });
         recordAuth("sign_up", "success", user);

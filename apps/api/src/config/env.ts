@@ -9,9 +9,10 @@ export const envSchema = z.object({
         .regex(/^mongodb(\+srv)?:\/\/.+/, "Use a mongodb:// or mongodb+srv:// connection string"),
     // Off only where the app is served over plain HTTP on a host other than localhost.
     COOKIE_SECURE: z.stringbool().default(true),
+    // Serves the interactive API docs at /api/docs. Off unless asked for.
+    API_DOCS: z.stringbool().default(false),
     // How many reverse proxies sit in front of the API. The client address is read from X-Forwarded-For
     // only when this is above 0: trusting the header with no proxy would let a client pick its own address.
-    API_DOCS: z.stringbool().default(false),
     TRUST_PROXY: z.coerce.number().int().min(0).default(0),
 });
 

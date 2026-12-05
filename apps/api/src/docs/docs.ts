@@ -62,7 +62,7 @@ export function ApiRateLimited() {
 }
 
 /** Serves the interactive docs at `/api/docs` and the OpenAPI document at `/api/docs-json`. */
-export function setUpDocs(app: NestExpressApplication): void {
+export function setUpDocs(app: NestExpressApplication, sessionCookie: string): void {
     const config = new DocumentBuilder()
         .setTitle("Auth Module API")
         .setDescription(
@@ -70,7 +70,7 @@ export function setUpDocs(app: NestExpressApplication): void {
                 "HttpOnly cookie, so after signing in here the protected routes work in this page too.",
         )
         .setVersion("1.0")
-        .addCookieAuth("__Host-sid", { type: "apiKey", in: "cookie" }, SESSION)
+        .addCookieAuth(sessionCookie, { type: "apiKey", in: "cookie" }, SESSION)
         .build();
     SwaggerModule.setup("api/docs", app, () => SwaggerModule.createDocument(app, config));
 }

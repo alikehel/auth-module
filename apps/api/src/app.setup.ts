@@ -23,6 +23,7 @@ export function configureApp(app: NestExpressApplication): void {
     // Close the HTTP server and the MongoDB connection on SIGTERM and SIGINT.
     app.enableShutdownHooks();
     if (config.get("API_DOCS", { infer: true })) {
-        setUpDocs(app);
+        // The authentication package names the cookie `__Host-sid` when it is Secure and `sid` when it is not.
+        setUpDocs(app, config.get("COOKIE_SECURE", { infer: true }) ? "__Host-sid" : "sid");
     }
 }
