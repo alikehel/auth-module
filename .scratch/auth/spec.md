@@ -22,52 +22,53 @@ A **Visitor** can **Sign up** with an email, a name and a password, and is signe
 2. As a visitor, I want to be signed in as soon as I sign up, so that I don't have to type my credentials twice.
 3. As a visitor, I want to see what is wrong with a field next to that field, so that I can fix it before I submit.
 4. As a visitor, I want a checklist that shows which password rules I have met as I type, so that I don't have to guess.
-5. As a visitor, I want to show or hide the password I typed, so that I can check it without typing it twice.
-6. As a visitor, I want to be told when my email already has an account, so that I can sign in instead.
-7. As a visitor, I want my email to work whatever capital letters or spaces I typed around it, so that `Ada@Example.com` and `ada@example.com` are the same account.
-8. As a visitor, I want the button to show that my request is in progress and ignore a second click, so that I don't create the request twice.
-9. As a visitor, I want a link from sign up to sign in, so that I can switch if I already have an account.
-10. As a visitor, I want what I typed to stay in the form when the request fails, so that I only fix what was wrong.
+5. As a visitor, I want to type my password twice and be told when the two differ, so that a typo does not lock me out of my new account.
+6. As a visitor, I want to show or hide the password I typed, so that I can check it.
+7. As a visitor, I want to be told when my email already has an account, so that I can sign in instead.
+8. As a visitor, I want my email to work whatever capital letters or spaces I typed around it, so that `Ada@Example.com` and `ada@example.com` are the same account.
+9. As a visitor, I want the button to show that my request is in progress and ignore a second click, so that I don't create the request twice.
+10. As a visitor, I want a link from sign up to sign in, so that I can switch if I already have an account.
+11. As a visitor, I want what I typed to stay in the form when the request fails, so that I only fix what was wrong.
 
 ### Sign in
 
-11. As a user, I want to sign in with my email and password, so that I can reach the application page.
-12. As a user, I want one message when either the email or the password is wrong, so that nobody can find out which emails have accounts.
-13. As a user, I want to be told to wait when I have tried too many times, so that I know why I am blocked and for how long.
-14. As a user, I want a link from sign in to sign up, so that I can create an account if I don't have one.
-15. As a user, I want to stay signed in when I reload the page or come back tomorrow, so that I don't sign in on every visit.
+12. As a user, I want to sign in with my email and password, so that I can reach the application page.
+13. As a user, I want one message when either the email or the password is wrong, so that nobody can find out which emails have accounts.
+14. As a user, I want to be told to wait when I have tried too many times, so that I know why I am blocked and for how long.
+15. As a user, I want a link from sign in to sign up, so that I can create an account if I don't have one.
+16. As a user, I want to stay signed in when I reload the page or come back tomorrow, so that I don't sign in on every visit.
 
 ### Application page
 
-16. As a user, I want to see "Welcome to the application." after I sign in, so that I know I am in.
-17. As a user, I want to see my name on the application page, so that I know which account I am using.
-18. As a user, I want a sign-out button, so that I can end my session on a shared computer.
-19. As a visitor, I want to be sent to the sign-in page when I open the application page, so that I know I need to sign in.
-20. As a user, I want to be sent to the application page when I open the sign-in or sign-up page while signed in, so that I am not asked to sign in again.
-21. As a user, I want to be sent to the sign-in page when my session has expired, so that I am not left on a page that no longer works.
+17. As a user, I want to see "Welcome to the application." after I sign in, so that I know I am in.
+18. As a user, I want to see my name on the application page, so that I know which account I am using.
+19. As a user, I want a sign-out button, so that I can end my session on a shared computer.
+20. As a visitor, I want to be sent to the sign-in page when I open the application page, so that I know I need to sign in.
+21. As a user, I want to be sent to the application page when I open the sign-in or sign-up page while signed in, so that I am not asked to sign in again.
+22. As a user, I want to be sent to the sign-in page when my session has expired, so that I am not left on a page that no longer works.
 
 ### Keeping accounts safe
 
-22. As a user, I want my password stored only as a slow, salted hash, so that a leaked database does not give anyone my password.
-23. As a user, I want my session to be something a script on the page cannot read, so that a script injected into the page cannot steal it.
-24. As a user, I want signing out to end my session on the server, so that a copied cookie stops working.
-25. As a user, I want my session to end after 7 days, or after 1 day without activity, so that a forgotten browser does not stay signed in forever.
-26. As a user, I want other websites to be unable to act as me or sign my browser in as someone else, so that visiting a malicious page cannot change my account.
-27. As a user, I want password guessing against my email to be slowed down, so that a weak password is not found in minutes.
-28. As a user, I want my password, my email and my cookie kept out of the logs, so that people who read logs cannot use them.
+23. As a user, I want my password stored only as a slow, salted hash, so that a leaked database does not give anyone my password.
+24. As a user, I want my session to be something a script on the page cannot read, so that a script injected into the page cannot steal it.
+25. As a user, I want signing out to end my session on the server, so that a copied cookie stops working.
+26. As a user, I want my session to end after 7 days, or after 1 day without activity, so that a forgotten browser does not stay signed in forever.
+27. As a user, I want other websites to be unable to act as me or sign my browser in as someone else, so that visiting a malicious page cannot change my account.
+28. As a user, I want password guessing against my email to be slowed down, so that a weak password is not found in minutes.
+29. As a user, I want my password, my email and my cookie kept out of the logs, so that people who read logs cannot use them.
 
 ### Running and changing the app
 
-29. As a developer, I want every API route to need a session unless it is marked public, so that a new route is never open by accident.
-30. As a developer, I want the field rules written once and used by the form, the API and the API documentation, so that they cannot drift apart.
-31. As a developer, I want every error to have the same body with a stable code, so that the web app can react to the code and not to wording.
-32. As a developer, I want interactive API documentation generated from the code, so that I can try the endpoints without reading the source.
-33. As a developer, I want one structured log line per request with a request id, so that I can follow one request from the response back to the log.
-34. As a developer, I want the API to refuse to start with missing or invalid configuration, so that a bad deploy fails at once and not on the first request.
-35. As a developer, I want health endpoints that say whether the process is alive and whether the database is reachable, so that an orchestrator can restart or hold traffic.
-36. As a developer, I want the API to finish in-flight requests on shutdown, so that a deploy does not drop requests.
-37. As a developer, I want to start the database, the API and the web app with one command, so that anyone can run the project.
-38. As a developer, I want format, lint, type check, tests and build to run on every push, so that a broken change is caught before it is merged.
+30. As a developer, I want every API route to need a session unless it is marked public, so that a new route is never open by accident.
+31. As a developer, I want the field rules written once and used by the form, the API and the API documentation, so that they cannot drift apart.
+32. As a developer, I want every error to have the same body with a stable code, so that the web app can react to the code and not to wording.
+33. As a developer, I want interactive API documentation generated from the code, so that I can try the endpoints without reading the source.
+34. As a developer, I want one structured log line per request with a request id, so that I can follow one request from the response back to the log.
+35. As a developer, I want the API to refuse to start with missing or invalid configuration, so that a bad deploy fails at once and not on the first request.
+36. As a developer, I want health endpoints that say whether the process is alive and whether the database is reachable, so that an orchestrator can restart or hold traffic.
+37. As a developer, I want the API to finish in-flight requests on shutdown, so that a deploy does not drop requests.
+38. As a developer, I want to start the database, the API and the web app with one command, so that anyone can run the project.
+39. As a developer, I want format, lint, type check, tests and build to run on every push, so that a broken change is caught before it is merged.
 
 ## Implementation Decisions
 
@@ -87,6 +88,7 @@ Written once in the shared package.
 | Name                | Trimmed, 3 to 100 characters                                                                                                                                                                                            |
 | Password on sign up | 8 to 128 characters, with at least one letter, one number and one special character. Letters and numbers in any script count. A special character is anything that is not a letter, a number or whitespace. Not trimmed |
 | Password on sign in | Any non-empty string up to 128 characters, so a password set under older rules still works                                                                                                                              |
+| Confirm password    | Must equal the password. Checked by the sign-up form only and never sent to the API                                                                                                                                     |
 
 Lengths are counted the way JavaScript counts string length. A valid email is whatever Zod's email format accepts. The email and the name are stored as normalised, so the unique index on the email is a plain index on the lowercased value. Unknown fields in a request body are ignored without an error.
 
