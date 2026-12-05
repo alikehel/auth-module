@@ -1,7 +1,7 @@
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vite-plus/test";
-import { currentUserQuery } from "./auth";
+import { currentUserQuery } from "@/features/auth/api/current-user";
 import { ada, answerWith, onlyRequest, renderWithClient } from "@/test/support";
 import { SignUpForm } from "./sign-up-form";
 

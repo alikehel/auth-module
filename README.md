@@ -56,10 +56,13 @@ apps/api/test                   end-to-end tests, one file per behaviour
 apps/e2e                        browser tests, against the running stack
 apps/web/src
   routes/                       the pages: /sign-up, /sign-in and / (guards and layout only)
-  features/auth/                the two forms, the current-user query, sign up, sign in, sign out
+  features/auth/                the auth feature:
+    api/                        the current-user query and the calls to sign up, sign in, sign out
+    components/                 the two forms and the page around them
   components/form/              form parts any feature can use
   components/ui/                shadcn/ui components, generated
-  lib/  hooks/                  the API client and small helpers
+  hooks/                        hooks any feature can use
+  lib/                          the API client and small helpers
 packages/shared/src             field rules, the user and the error body, as Zod schemas
 docker/                         nginx config for the web image
 docs/adr                        the decisions that are hard to undo, and why

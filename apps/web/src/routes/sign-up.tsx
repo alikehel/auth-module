@@ -1,7 +1,7 @@
 import { Link, createFileRoute, useNavigate } from "@tanstack/react-router";
-import { AuthPage } from "@/features/auth/auth-page";
-import { SignUpForm } from "@/features/auth/sign-up-form";
-import { requireVisitor } from "@/features/auth/auth";
+import { AuthPage } from "@/features/auth/components/auth-page";
+import { SignUpForm } from "@/features/auth/components/sign-up-form";
+import { requireVisitor } from "@/features/auth/api/current-user";
 import { usePageTitle } from "@/hooks/use-page-title";
 
 export const Route = createFileRoute("/sign-up")({

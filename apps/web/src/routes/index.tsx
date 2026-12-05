@@ -3,7 +3,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { BusyButton } from "@/components/form/busy-button";
 import { FormAlert } from "@/components/form/form-alert";
-import { currentUserQuery, requireUser, signOut } from "@/features/auth/auth";
+import { currentUserQuery, requireUser } from "@/features/auth/api/current-user";
+import { signOut } from "@/features/auth/api/sign-out";
 import { usePageTitle } from "@/hooks/use-page-title";
 
 export const Route = createFileRoute("/")({

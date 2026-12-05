@@ -3,8 +3,8 @@ import { useForm, useStore } from "@tanstack/react-form";
 import { useQueryClient } from "@tanstack/react-query";
 import { FormField } from "@/components/form/form-field";
 import { FormShell } from "@/components/form/form-shell";
-import { useFormFailure } from "@/components/form/use-form-failure";
-import { signIn } from "./auth";
+import { useFormFailure } from "@/hooks/use-form-failure";
+import { signIn } from "@/features/auth/api/sign-in";
 
 export function SignInForm({ onSignedIn }: { onSignedIn: () => void }) {
     const queryClient = useQueryClient();
